@@ -1,23 +1,11 @@
 #include <Union/Hook.h>
 #include <ZenGin/zGothicAPI.h>
 
-// The pinned Union API declares this overload but does not export its
-// implementation to dynamically linked plugins. Signature.h was removed
-// from this API revision, so the legacy resource arguments are intentionally
-// unused; this local definition only establishes the engine condition.
-namespace Union {
-inline HookSpace::HookSpace(bool (*condition)(), int, const char*) {
-    Condition = condition;
-    GetCurrentInstance().Condition = condition;
-}
-} // namespace Union
-
 #ifdef __G1
 #define GOTHIC_NAMESPACE Gothic_I_Classic
 #define ENGINE Engine_G1
 #define ENGINE_G1_ACTIVE
-static Union::HookSpace HookSpace_Gothic_I_Classic(
-    []() -> bool { return GetGameVersion() == ENGINE; }, 101, "TXT");
+HOOKSPACE(Gothic_I_Classic, GetGameVersion() == ENGINE);
 #include "@IppFile@"
 #undef ENGINE_G1_ACTIVE
 #undef ENGINE
@@ -28,12 +16,11 @@ static Union::HookSpace HookSpace_Gothic_I_Classic(
 #define GOTHIC_NAMESPACE Gothic_II_Addon
 #define ENGINE Engine_G2A
 #define ENGINE_G2A_ACTIVE
-static Union::HookSpace HookSpace_Gothic_II_Addon(
-    []() -> bool { return GetGameVersion() == ENGINE; }, 104, "TXT");
+HOOKSPACE(Gothic_II_Addon, GetGameVersion() == ENGINE);
 #include "@IppFile@"
 #undef ENGINE_G2A_ACTIVE
 #undef ENGINE
 #undef GOTHIC_NAMESPACE
 #endif
 
-static Union::HookSpace HookSpace_Global([]() -> bool { return true; });
+HOOKSPACE(Global, true);
