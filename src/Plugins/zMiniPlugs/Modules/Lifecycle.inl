@@ -60,7 +60,6 @@ static void __fastcall Hook_oCGame_WriteSavegame(oCGame* self, void* vtable, int
 static void __fastcall Hook_oCGame_LoadGame(oCGame* self, void* vtable, int mode, const zSTRING& worldName);
 static void __fastcall Hook_oCGame_LoadSavegame(oCGame* self, void* vtable, int slot, int loadGlobals);
 static void __fastcall Hook_oCGame_ChangeLevel(oCGame* self, void* vtable, const zSTRING& levelPath, const zSTRING& startPoint);
-static void __fastcall Hook_oCGame_TriggerChangeLevel(oCGame* self, void* vtable, const zSTRING& levelPath, const zSTRING& startPoint);
 
 static auto s_hookOGameInit =
     Union::CreateHook(SIGNATURE_OF(&oCGame::Init), &Hook_oCGame_Init);
@@ -82,9 +81,6 @@ static auto s_hookOGameLoadSavegame =
 
 static auto s_hookOGameChangeLevel =
     Union::CreateHook(SIGNATURE_OF(&oCGame::ChangeLevel), &Hook_oCGame_ChangeLevel);
-
-static auto s_hookOGameTriggerChangeLevel =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::TriggerChangeLevel), &Hook_oCGame_TriggerChangeLevel);
 
 static void __fastcall Hook_oCGame_Init(oCGame* self, void* vtable) {
     ((OGameVoidFn)s_hookOGameInit)(self, vtable);
@@ -122,11 +118,5 @@ static void __fastcall Hook_oCGame_LoadSavegame(oCGame* self, void* vtable, int 
 static void __fastcall Hook_oCGame_ChangeLevel(oCGame* self, void* vtable, const zSTRING& levelPath, const zSTRING& startPoint) {
     Game_LoadBegin_ChangeLevel();
     ((OGameLevelFn)s_hookOGameChangeLevel)(self, vtable, levelPath, startPoint);
-    LoadEnd();
-}
-
-static void __fastcall Hook_oCGame_TriggerChangeLevel(oCGame* self, void* vtable, const zSTRING& levelPath, const zSTRING& startPoint) {
-    LoadBegin();
-    ((OGameLevelFn)s_hookOGameTriggerChangeLevel)(self, vtable, levelPath, startPoint);
     LoadEnd();
 }
