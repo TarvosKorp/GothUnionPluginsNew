@@ -109,10 +109,15 @@ target_add_versioninfo(${CMAKE_PROJECT_NAME}
 # Copy plugin-side Daedalus scripts and configuration next to the DLL.
 foreach(plugin_resource Plugin.d Plugin.ini)
 	if (EXISTS "${PLUGIN_DIR}/${plugin_resource}")
+		if (plugin_resource STREQUAL "Plugin.d")
+			set(plugin_output "${PLUGIN}.d")
+		else()
+			set(plugin_output "${PLUGIN}.ini")
+		endif()
 		add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
 			COMMAND ${CMAKE_COMMAND} -E copy_if_different
 				"${PLUGIN_DIR}/${plugin_resource}"
-				"$<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>/${PLUGIN}${plugin_resource}"
+				"$<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>/${plugin_output}"
 		)
 	endif()
 endforeach()
