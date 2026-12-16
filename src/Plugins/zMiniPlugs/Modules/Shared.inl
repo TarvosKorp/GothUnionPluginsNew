@@ -12,7 +12,7 @@ static const int MINI_NPC_FLAG_IMMORTAL = 1 << 1;
 static const int MINI_BS_LIE = 12;
 static const unsigned long MINI_REPEAT_MS = 50;
 
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
 static const int MINI_AIV_WASDEFEATEDBYSC = 19;
 #endif
 
