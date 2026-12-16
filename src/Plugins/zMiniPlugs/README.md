@@ -4,7 +4,7 @@ This is the first plugin migrated from the legacy Union SDK builder. The old wor
 
 ## Module layout
 
-The plugin is one engine-specific `.ipp` translation unit. Feature implementations are split into focused `.inl` modules included by `Plugin.ipp`. They share state within that translation unit, while CMake generates separate engine-specific units for G1 and G2A in an M2 build.
+The plugin has one `.ipp` entry. CMake generates one `.cpp` that includes it first in the G1 namespace and then in the G2A namespace when building M2. Each engine's HookSpace and embedded signature table are therefore activated immediately before that engine's hooks are registered. Feature implementations are split into focused `.inl` modules included by `Plugin.ipp`.
 
 Current modules:
 
@@ -24,4 +24,4 @@ Legacy `CInvoke` hooks and Union SDK application callbacks have been replaced wi
 
 ## Migration status
 
-The feature logic has been moved into the modular Framework source. It has not yet been compiled or tested in-game. Treat the legacy branch as the known-working reference until G1, G2A, and M2 builds have been validated.
+The feature logic has been moved into the modular Framework source. Its G1/G2A hook contexts and signature tables are now generated and embedded by CMake. It has not yet been compiled or tested in-game. Treat the legacy branch as the known-working reference until G1, G2A, and M2 builds have been validated.
