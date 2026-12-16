@@ -46,9 +46,7 @@ if (GENERATE_UNION_API_DLL AND NOT GENERATE_VDF)
 	message(STATUS "UnionAPI.dll is a runtime dependency supplied by the installed Union Framework.")
 endif()
 
-file(GLOB_RECURSE IPP_FILES CONFIGURE_DEPENDS
-	"${PLUGIN_DIR}/*.ipp"
-)
+set(IPP_FILES "${PLUGIN_DIR}/Plugin.ipp")
 
 file(GLOB_RECURSE SRC CONFIGURE_DEPENDS
 	"src/*.cpp"
