@@ -3,7 +3,7 @@
 ## Project boundaries
 - This repository is the new Union Framework/CMake migration workspace.
 - The legacy repository `TarvosKorp/GothUnionPlugins` must remain untouched.
-- Plugins currently in scope: `zMiniPlugs` and `zDynaMap`. Do not migrate additional plugins unless explicitly requested.
+- Migrated plugins: `zMiniPlugs`, `zDynaMap`, and `zUnBonusTrain`. Add further plugins only when explicitly requested.
 - Preserve the target matrix: G1, G2A, and M2 (one DLL built for G1 + G2A). Do not add G1A or G2 Classic.
 
 ## API and dependencies
@@ -13,7 +13,8 @@
 - Prefer `Union::CreateHook` with `SIGNATURE_OF(...)` when exposed. Use the exact `HOOKSPACE(<Gothic namespace>, condition)` setup from the pinned Framework template. Do not invent HookSpace constructors or embed `Names.txt` as DLL resources.
 
 ## Plugin architecture
-- Each plugin has its own directory under `src/Plugins/<PluginName>/` and one `.ipp` entry file.
+- Each plugin has its own directory under `src/Plugins/<PluginName>/`, one `.ipp` entry file, and a `Plugin.cmake` declaring `PLUGIN_SUPPORTED_ENGINES` (`G1`, `G2A`, or both).
+- CMake must validate the selected profile against that metadata. M2 is allowed only when both G1 and G2A are declared.
 - Split features into focused `.inl` modules included by that plugin's `.ipp`. Keep local module includes relative to the including file.
 - Keep engine-specific behavior explicit with `ENGINE` / `GOTHIC_NAMESPACE` where necessary.
 - Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory.
@@ -32,6 +33,11 @@
 - Without VDF, the artifact contains the plugin DLL and any plugin `.d` / `.ini` files, plus optional exported C++ source files.
 - Keep Union API dynamically linked. The installed runtime supplies `UnionAPI.dll`; VDF packaging includes it in `System/Autorun`.
 
+
+## zUnBonusTrain migration
+- Use the legacy `zUnBonusTrain` branch in `TarvosKorp/GothUnionPlugins` as the behavioral reference.
+- This plugin is G2A-only; reject G1 and M2 through `Plugin.cmake` metadata and the common CMake compatibility check.
+- Preserve the options, Daedalus externals, BIT console commands, character-menu values, and Daedalus settings menu.
 
 ## zDynaMap migration
 - Use the legacy `zDynaMap` branch in `TarvosKorp/GothUnionPlugins` as the behavioral reference.
