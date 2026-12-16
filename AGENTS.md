@@ -18,6 +18,8 @@
 - Split features into focused `.inl` modules included by that plugin's `.ipp`. Keep local module includes relative to the including file.
 - Keep engine-specific behavior explicit with `ENGINE` / `GOTHIC_NAMESPACE` where necessary.
 - Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory. `Plugin.d` is exported as `<PluginName>.d`; `Plugin_Game.d` is exported as `<PluginName>_Game.d`. Both must be included in loose artifacts and VDF packages.
+- Keep each plugin's game assets exclusively in its own optional `Resources/` directory. Preserve the game-relative staging roots there, e.g. `Resources/_Work/DATA/...` and `Resources/System/...`. Do not put plugin assets in a shared repository-level resource folder.
+- With VDF enabled, CMake stages only the selected plugin's `Resources/` contents beside `build.vm`. Without VDF, the workflow copies the complete `Resources/` contents into the ZIP artifact root, preserving paths. Missing or empty resource directories must produce no empty resource folders.
 
 ## zMiniPlugs migration
 - Use the legacy `zMiniPlugs` branch as the behavioral reference.
@@ -29,8 +31,8 @@
 - GitHub Actions is manual-only. Do not add automatic build triggers or run builds merely to create extra Actions history.
 - Available targets are G1, G2A, and M2.
 - `All-cpp` is enabled by default and exports flattened, engine-specific source files; M2 exports both G1 and G2A files.
-- `VDF` is disabled by default. When enabled, the artifact contains the complete VDF instead of loose DLL and sidecar files. The volume includes the plugin DLL, UnionAPI.dll, plugin Daedalus/config files, and files staged under `vdf/_Work` or `vdf/System`.
-- Without VDF, the artifact contains the plugin DLL and any plugin `.d` / `.ini` files, plus optional exported C++ source files.
+- `VDF` is disabled by default. When enabled, the artifact contains the complete VDF instead of loose DLL and sidecar files. The volume includes the plugin DLL, UnionAPI.dll, plugin Daedalus/config files, and only the selected plugin's `Resources/_Work` and `Resources/System` files.
+- Without VDF, the artifact contains the plugin DLL, any root-level plugin `.d` / `.ini` sidecar files, the selected plugin's resource contents copied to the artifact root with paths preserved, and optional exported C++ source files.
 - Keep Union API dynamically linked. The installed runtime supplies `UnionAPI.dll`; VDF packaging includes it in `System/Autorun`.
 
 
