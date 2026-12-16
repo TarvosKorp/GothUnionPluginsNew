@@ -93,7 +93,7 @@ static void EnsureConsoleHints() {
     zcon->Register("cheat marvin", "toggle marvin hotkeys without marvin mode");
 }
 
-#if ENGINE == Engine_G1
+#ifdef __G1
 // In Gothic I, B opens the status screen even when Alt is held. Suppress that
 // one action while our Alt+B edit-abilities shortcut is active.
 using NpcStatusFn = void(__fastcall*)(oCNpc*, void*);
