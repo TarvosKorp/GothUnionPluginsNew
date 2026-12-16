@@ -3,6 +3,57 @@
 // ============================================================================
 // Custom console commands and autocomplete.
 
+static void CleanupNpcVisualsAndEquipment(oCNpc* npc) {
+    if (!npc)
+        return;
+
+    // 1. Останавливаем активные визуальные эффекты (oCVisualFX / PFX), висящие на самом NPC
+    // (например, горение, заморозка, ауры, магические щиты и эффекты заклинаний).
+    for (int i = npc->activeVobFX.GetNumInList() - 1; i >= 0; i--) {
+        oCVisualFX* vfx = npc->activeVobFX[i];
+        if (vfx)
+            vfx->Stop(1);
+    }
+
+    // 2. Снимаем всё экипированное снаряжение до очистки инвентаря, чтобы движок штатно
+    // вызвал RemoveEffect() / UnEquipItem() и погасил PFX-эффекты на слотах модели
+    // (например, свечение магического арбалета на спине у itemhoshi).
+    oCItem* weapon = npc->GetWeapon();
+    if (weapon)
+        npc->UnequipItem(weapon);
+
+    oCItem* ranged = npc->GetEquippedRangedWeapon();
+    if (ranged)
+        npc->UnequipItem(ranged);
+
+    oCItem* melee = npc->GetEquippedMeleeWeapon();
+    if (melee)
+        npc->UnequipItem(melee);
+
+    oCItem* armor = npc->GetEquippedArmor();
+    if (armor)
+        npc->UnequipItem(armor);
+
+    // Дополнительно проходим по всем слотам инвентаря на случай других экипированных предметов
+    // (щиты, шлемы, пояса, амулеты, кольца, руны и свитки) и гасим их возможные эффекты.
+    for (int cat = 0; cat < INV_MAX; cat++) {
+        int count = npc->inventory2.GetNumItemsInCategory(cat);
+        for (int i = count - 1; i >= 0; i--) {
+            oCItem* invItem = npc->inventory2.GetItem(cat, i);
+            if (!invItem)
+                continue;
+
+            if (invItem->HasFlag(ITM_FLAG_ACTIVE))
+                npc->UnequipItem(invItem);
+
+            invItem->RemoveEffect();
+        }
+    }
+
+    // 3. Очищаем очередь сообщений ещё раз, так как UnequipItem мог поставить анимацию убирания оружия.
+    npc->ClearEM();
+}
+
 static bool DeleteFocus() {
     if (!player || !ogame)
         return false;
@@ -42,9 +93,15 @@ static bool DeleteFocus() {
         npc->ClearEM();
         npc->state.ClearAIState();
 
+        // Гасим активные VFX на NPC, снимаем экипировку и убираем эффекты с предметов
+        CleanupNpcVisualsAndEquipment(npc);
+
         // Полностью очищаем инвентарь NPC (критично для Rockfeller, Itemfeller, itemhoshi и др.),
         // чтобы сотни предметов не оставались висеть в глобальных списках мира (voblist_items)
         npc->inventory2.ClearInventory();
+    } else if (item) {
+        // На случай, если у отдельно лежащего предмета запущен кастомный PFX-эффект
+        item->RemoveEffect();
     }
 
     // Снимаем фокус с объекта до его удаления из мира
