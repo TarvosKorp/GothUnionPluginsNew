@@ -1,5 +1,5 @@
 // Shared state and helpers for zMiniPlugs.
-// Included once per engine-specific translation unit.
+// Included once per engine namespace block.
 
 static bool g_immortalOff = true;
 static bool g_consoleAdds = true;
