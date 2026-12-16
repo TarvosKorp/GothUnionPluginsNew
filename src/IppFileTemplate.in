@@ -4,7 +4,7 @@
 #ifdef __@PlatformSuffix@
 #define GOTHIC_NAMESPACE @GothicNamespace@
 #define ENGINE Engine_@PlatformSuffix@
-HOOKSPACE(@GothicNamespace@, GetGameVersion() == ENGINE);
+HOOKSPACE_WITH_SG_RC(@GothicNamespace@, GetGameVersion() == ENGINE, @SignatureResourceID@, "TXT");
 #include "@IppFile@"
 #undef GOTHIC_NAMESPACE
 #undef ENGINE
