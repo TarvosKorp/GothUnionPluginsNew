@@ -5,7 +5,8 @@
 #define GOTHIC_NAMESPACE Gothic_I_Classic
 #define ENGINE Engine_G1
 #define ENGINE_G1_ACTIVE
-HOOKSPACE_WITH_SG_RC(Gothic_I_Classic, GetGameVersion() == ENGINE, 101, "TXT");
+static Union::HookSpace HookSpace_Gothic_I_Classic(
+    []() -> bool { return GetGameVersion() == ENGINE; }, 101, "TXT");
 #include "@IppFile@"
 #undef ENGINE_G1_ACTIVE
 #undef ENGINE
@@ -16,11 +17,12 @@ HOOKSPACE_WITH_SG_RC(Gothic_I_Classic, GetGameVersion() == ENGINE, 101, "TXT");
 #define GOTHIC_NAMESPACE Gothic_II_Addon
 #define ENGINE Engine_G2A
 #define ENGINE_G2A_ACTIVE
-HOOKSPACE_WITH_SG_RC(Gothic_II_Addon, GetGameVersion() == ENGINE, 104, "TXT");
+static Union::HookSpace HookSpace_Gothic_II_Addon(
+    []() -> bool { return GetGameVersion() == ENGINE; }, 104, "TXT");
 #include "@IppFile@"
 #undef ENGINE_G2A_ACTIVE
 #undef ENGINE
 #undef GOTHIC_NAMESPACE
 #endif
 
-HOOKSPACE(Global, true);
+static Union::HookSpace HookSpace_Global([]() -> bool { return true; });
