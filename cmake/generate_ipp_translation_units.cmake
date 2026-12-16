@@ -17,18 +17,12 @@ function(generate_ipp_translation_units)
     file(REMOVE_RECURSE "${GENERATED_IPP_DIR}")
 
     foreach(ipp IN LISTS ARG_INPUT)
-        string(REPLACE "${CMAKE_CURRENT_SOURCE_DIR}/src" "" filepath "${ipp}")
+        file(RELATIVE_PATH filepath "${CMAKE_CURRENT_SOURCE_DIR}/src" "${ipp}")
         cmake_path(GET filepath PARENT_PATH relative_dir)
         cmake_path(GET filepath STEM filename_no_ext)
 
-        if(relative_dir STREQUAL "/")
-            set(platform_filepath_no_ext "/${filename_no_ext}")
-        else()
-            set(platform_filepath_no_ext "${relative_dir}/${filename_no_ext}")
-        endif()
-
-        set(out "${GENERATED_IPP_DIR}/${platform_filepath_no_ext}.cpp")
-        file(RELATIVE_PATH IppFile "${CMAKE_CURRENT_SOURCE_DIR}/src/" "${ipp}")
+        set(out "${GENERATED_IPP_DIR}/${relative_dir}/${filename_no_ext}.cpp")
+        file(RELATIVE_PATH IppFile "${CMAKE_CURRENT_SOURCE_DIR}/src" "${ipp}")
 
         configure_file(
             "${CMAKE_CURRENT_SOURCE_DIR}/src/IppFileTemplate.in"
