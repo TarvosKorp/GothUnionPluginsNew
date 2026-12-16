@@ -1,11 +1,38 @@
-// Lifecycle and engine hooks for the first migrated module.
+// Plugin lifecycle and Framework hooks.
+
+static void PollOptions() {
+    static int counter = 0;
+    if (!zoptions || ++counter < 30)
+        return;
+
+    counter = 0;
+
+    bool immortalOff = zoptions->ReadInt("zMiniPlugs", "ImmortalOff", 1) != 0;
+    if (immortalOff != g_immortalOff) {
+        g_immortalOff = immortalOff;
+        if (!g_immortalOff)
+            RestoreImmortalFlag();
+    }
+
+    bool consoleAdds = zoptions->ReadInt("zMiniPlugs", "ConsoleAdds", 1) != 0;
+    if (consoleAdds != g_consoleAdds) {
+        g_consoleAdds = consoleAdds;
+        if (!g_consoleAdds) {
+            g_marvinKeysOn = false;
+            g_controlPending = false;
+        }
+    }
+}
 
 static void Game_Init() {
     if (!zoptions)
         return;
 
     g_immortalOff = ReadOptionWithDefault("ImmortalOff", 1);
+    g_consoleAdds = ReadOptionWithDefault("ConsoleAdds", 1);
+
     MiniLog(g_immortalOff ? "ImmortalOff = on" : "ImmortalOff = off");
+    MiniLog(g_consoleAdds ? "ConsoleAdds = on" : "ConsoleAdds = off");
 }
 
 static void Game_Exit() {
@@ -14,10 +41,18 @@ static void Game_Exit() {
 }
 
 static void Game_Loop() {
-    PollImmortalOffOption();
+    PollOptions();
+    EnsureConsoleHints();
+    ProcessDelayedRtns();
 
     if (g_immortalOff)
         StripImmortalFlag();
+
+    if (g_consoleAdds) {
+        ProcessPendingControl();
+        if (g_marvinKeysOn)
+            ProcessMarvinKeys();
+    }
 }
 
 static void Game_SaveBegin() {
@@ -32,9 +67,12 @@ static void Game_SaveEnd() {
 
 static void LoadBegin() {
     g_strippedNpcs.DeleteList();
+    g_controlPending = false;
+    g_delayedCount = 0;
 }
 
 static void LoadEnd() {
+    EnsureConsoleHints();
     if (g_immortalOff)
         StripImmortalFlag();
 }
@@ -46,7 +84,7 @@ static void Game_LoadBegin_ChangeLevel() {
 }
 
 // Union Framework hooks. SIGNATURE_OF resolves the correct address from the
-// active Gothic API namespace; no engine addresses are hardcoded here.
+// active Gothic API namespace; engine addresses are not hardcoded here.
 
 using OGameVoidFn = void(__fastcall*)(oCGame*, void*);
 using OGameSaveFn = void(__fastcall*)(oCGame*, void*, int, int);
