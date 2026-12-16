@@ -108,7 +108,12 @@ jobs:
             Get-ChildItem -Path $pluginDir -Recurse -File |
               Where-Object { $_.Extension -in @(".d", ".ini") } |
               ForEach-Object {
-                $destinationName = if ($_.Extension -eq ".d") { "$env:PLUGIN.d" } else { $_.Name }
+                $destinationName = switch ($_.Name) {
+                  "Plugin.d"      { "$env:PLUGIN.d" }
+                  "Plugin_Game.d" { "$($env:PLUGIN)_Game.d" }
+                  "Plugin.ini"    { "$env:PLUGIN.ini" }
+                  default         { $_.Name }
+                }
                 Copy-Item $_.FullName (Join-Path $artifactDir $destinationName)
               }
           }
