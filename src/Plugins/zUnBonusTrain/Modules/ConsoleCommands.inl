@@ -81,7 +81,7 @@ static auto s_hookUnBonusTrainConsoleEvaluate =
 
 static int __fastcall Hook_zCConsole_Evaluate_UnBonusTrain(
     zCConsole* self, void* edx, const zSTRING& input) {
-    if (self && input.Search("BIT ") == 0) {
+    if (self && std::strncmp(input.ToChar(), "BIT ", 4) == 0) {
         zSTRING message;
         if (ExecuteUnBonusTrainCommand(input, message)) {
             UnBonusTrainPrint(message);
