@@ -13,7 +13,6 @@ endif()
 
 include(target_add_versioninfo)
 include(generate_ipp_translation_units)
-include(configure_msvc_wine_intellisense)
 
 project(${PLUGIN}
 	DESCRIPTION "Union plugin for Gothic Games"
@@ -221,10 +220,3 @@ if (GENERATE_VDF)
 endif()
 
 add_subdirectory(dependencies)
-
-if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_EXPORT_COMPILE_COMMANDS)
-	configure_msvc_wine_intellisense(
-		TARGET ${CMAKE_PROJECT_NAME}
-		INPUT ${IPP_FILES}
-	)
-endif()
