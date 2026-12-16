@@ -18,14 +18,14 @@ static int __cdecl External_UnBonusTrain_TrainerMaxAgainstEffective() {
     return 0;
 }
 
-static void DefineUnBonusTrainExternals() {
-    if (!parser)
+static void DefineUnBonusTrainExternals(zCParser* gameParser) {
+    if (!gameParser)
         return;
 
-    parser->DefineExternal("zUnBonusTrain_IsEnabled",
+    gameParser->DefineExternal("zUnBonusTrain_IsEnabled",
         External_UnBonusTrain_IsEnabled, zPAR_TYPE_INT, zPAR_TYPE_VOID);
-    parser->DefineExternal("zUnBonusTrain_ShowStatsWhenTraining",
+    gameParser->DefineExternal("zUnBonusTrain_ShowStatsWhenTraining",
         External_UnBonusTrain_ShowStatsWhenTraining, zPAR_TYPE_INT, zPAR_TYPE_VOID);
-    parser->DefineExternal("zUnBonusTrain_TrainerMaxAgainstEffective",
+    gameParser->DefineExternal("zUnBonusTrain_TrainerMaxAgainstEffective",
         External_UnBonusTrain_TrainerMaxAgainstEffective, zPAR_TYPE_INT, zPAR_TYPE_VOID);
 }
