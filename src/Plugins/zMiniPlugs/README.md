@@ -1,25 +1,27 @@
 # zMiniPlugs — Framework port
 
-This is the first plugin being migrated from the legacy Union SDK builder. The old working implementation remains untouched in [GothUnionPlugins, branch zMiniPlugs](https://github.com/TarvosKorp/GothUnionPlugins/tree/zMiniPlugs).
+This is the first plugin migrated from the legacy Union SDK builder. The old working implementation remains untouched in [GothUnionPlugins, branch zMiniPlugs](https://github.com/TarvosKorp/GothUnionPlugins/tree/zMiniPlugs).
 
 ## Module layout
 
-The plugin is one engine-specific `.ipp` translation unit. Its feature implementations are split into focused `.inl` modules included by `Plugin.ipp`. This keeps modules independently editable while allowing them to share plugin state without unnecessary cross-translation-unit plumbing.
+The plugin is one engine-specific `.ipp` translation unit. Feature implementations are split into focused `.inl` modules included by `Plugin.ipp`. They share state within that translation unit, while CMake generates separate engine-specific units for G1 and G2A in an M2 build.
 
-Current files:
+Current modules:
 
-- `Modules/Shared.inl` — shared state and logging helper.
-- `Modules/ImmortalOff.inl` — removal/restoration of the NPC immortality flag.
-- `Modules/Lifecycle.inl` — engine lifecycle, save/load, and level-change hooks.
+- `Shared.inl` — shared state, logging, screen messages, and key helpers.
+- `ImmortalOff.inl` — removal/restoration of the NPC immortality flag.
+- `DelayedRoutines.inl` — wait for NPC stand-up animation before restarting daily routine.
+- `Resurrect_G1.inl` — Gothic I-specific resurrection using `ZS_Unconscious` and XP protection.
+- `Resurrect_G2A.inl` — Gothic II: Night of the Raven resurrection path.
+- `MarvinKeys.inl` — Marvin-mode hotkeys and delayed control handling.
+- `ConsoleCommands.inl` — custom console commands, autocomplete, and the G1 status-screen hook.
+- `Lifecycle.inl` — game, save/load, and level-change hooks.
 - `Plugin.d` — original Daedalus settings menu.
 
-Planned feature modules:
+## Framework adaptation
 
-- `ConsoleCommands.inl` — custom console commands and autocomplete.
-- `MarvinKeys.inl` — optional Marvin-mode key handling.
-- `Resurrect_G1.inl` — Gothic 1-specific resurrection behavior.
-- `Resurrect_G2A.inl` — Gothic II: Night of the Raven resurrection behavior.
+Legacy `CInvoke` hooks and Union SDK application callbacks have been replaced with Union Framework `Union::CreateHook` registrations and engine-specific `SIGNATURE_OF` lookups. The key helpers use the Gothic API input object. Engine-specific behavior is selected by the API compile definitions (`__G1` / `__G2A`).
 
 ## Migration status
 
-`ImmortalOff` is the first feature ported to Union Framework hooks. The remaining ConsoleAdds/Marvin and resurrection features are not yet migrated. The port has not yet been compiled or tested in-game; the legacy branch remains the working reference until the new version is validated.
+The feature logic has been moved into the modular Framework source. It has not yet been compiled or tested in-game. Treat the legacy branch as the known-working reference until G1, G2A, and M2 builds have been validated.
