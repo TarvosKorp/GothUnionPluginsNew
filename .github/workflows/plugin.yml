@@ -12,12 +12,12 @@ on:
         required: true
         type: choice
         options: [G1, G2A, M2]
-      all_cpp:
+      All-cpp:
         description: Include complete engine-specific C++ source file(s)
         required: true
         type: boolean
         default: true
-      vdf:
+      VDF:
         description: Package the plugin as a VDF instead of separate DLL and sidecar files
         required: true
         type: boolean
@@ -42,7 +42,7 @@ jobs:
         env:
           PLUGIN: ${{ inputs.plugin }}
           ENGINE: ${{ inputs.engine }}
-          VDF: ${{ inputs.vdf }}
+          VDF: ${{ inputs.VDF }}
         run: |
           $preset = "$env:ENGINE-Release"
           $generateVdf = if ($env:VDF -eq "true") { "ON" } else { "OFF" }
@@ -59,7 +59,7 @@ jobs:
         env:
           PLUGIN: ${{ inputs.plugin }}
           ENGINE: ${{ inputs.engine }}
-          ALL_CPP: ${{ inputs.all_cpp }}
+          ALL_CPP: ${{ inputs['All-cpp'] }}
           VDF: ${{ inputs.vdf }}
         run: |
           $buildDir = "out/build/$env:BUILD_PRESET"
