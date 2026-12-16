@@ -32,13 +32,9 @@ instance MENU_UNBONUSTRAN_SETTINGS(C_MENU_DEF)
   items[0]  = "zUnBonusTrain:MENUITEM_HEADLINE";
   items[1]  = "zUnBonusTrain:MENUITEM_ENABLED";
   items[2]  = "zUnBonusTrain:MENUITEM_ENABLED_CHOICE";
-  items[3]  = "zUnBonusTrain:MENUITEM_SHOW_STATS";
-  items[4]  = "zUnBonusTrain:MENUITEM_SHOW_STATS_CHOICE";
-  items[5]  = "zUnBonusTrain:MENUITEM_TRAINER_MAX";
-  items[6]  = "zUnBonusTrain:MENUITEM_TRAINER_MAX_CHOICE";
-  items[7]  = "zUnBonusTrain:MENUITEM_SHOW_CHAR_MENU";
-  items[8]  = "zUnBonusTrain:MENUITEM_SHOW_CHAR_MENU_CHOICE";
-  items[9]  = "UNION_MENUITEM_BACK";
+  items[3]  = "zUnBonusTrain:MENUITEM_SHOW_CHAR_MENU";
+  items[4]  = "zUnBonusTrain:MENUITEM_SHOW_CHAR_MENU_CHOICE";
+  items[5]  = "UNION_MENUITEM_BACK";
   flags     = flags | MENU_SHOW_INFO;
 };
 
@@ -98,52 +94,10 @@ instance MENUITEM_ENABLED_CHOICE(C_MENU_ITEM_DEF)
   text[0] = Str_GetLocalizedString("выкл|вкл", "off|on", "aus|an", "wył.|wł.");
 };
 
-instance MENUITEM_SHOW_STATS(C_MENU_ITEM)
-{
-  C_MENU_ITEM_TEXT_BASE();
-  posy += MENU_DY * 2;
-  text[0] = Str_GetLocalizedString(
-    "Показывать значения при обучении",
-    "Show values when training",
-    "Werte beim Training zeigen",
-    "Pokazuj wartości przy nauce"
-  );
-};
-
-instance MENUITEM_SHOW_STATS_CHOICE(C_MENU_ITEM_DEF)
-{
-  C_MENUITEM_CHOICE_BASE();
-  posy += MENU_DY * 2;
-  onchgsetoption         = "ShowStatsWhenTraining";
-  onchgsetoptionsection  = SECTION;
-  text[0] = Str_GetLocalizedString("выкл|вкл", "off|on", "aus|an", "wył.|wł.");
-};
-
-instance MENUITEM_TRAINER_MAX(C_MENU_ITEM)
-{
-  C_MENU_ITEM_TEXT_BASE();
-  posy += MENU_DY * 3;
-  text[0] = Str_GetLocalizedString(
-    "Предел учителя по эффективному значению",
-    "Trainer limit uses effective value",
-    "Lehrerlimit nach effektivem Wert",
-    "Limit nauczyciela wg wartości efektywnej"
-  );
-};
-
-instance MENUITEM_TRAINER_MAX_CHOICE(C_MENU_ITEM_DEF)
-{
-  C_MENUITEM_CHOICE_BASE();
-  posy += MENU_DY * 3;
-  onchgsetoption         = "TrainerMaxAgainstEffective";
-  onchgsetoptionsection  = SECTION;
-  text[0] = Str_GetLocalizedString("выкл|вкл", "off|on", "aus|an", "wył.|wł.");
-};
-
 instance MENUITEM_SHOW_CHAR_MENU(C_MENU_ITEM)
 {
   C_MENU_ITEM_TEXT_BASE();
-  posy += MENU_DY * 4;
+  posy += MENU_DY * 2;
   text[0] = Str_GetLocalizedString(
     "Показывать обученное в меню персонажа",
     "Show trained values in character menu",
@@ -155,7 +109,7 @@ instance MENUITEM_SHOW_CHAR_MENU(C_MENU_ITEM)
 instance MENUITEM_SHOW_CHAR_MENU_CHOICE(C_MENU_ITEM_DEF)
 {
   C_MENUITEM_CHOICE_BASE();
-  posy += MENU_DY * 4;
+  posy += MENU_DY * 2;
   onchgsetoption         = "ShowRealStatsInCharMenu";
   onchgsetoptionsection  = SECTION;
   text[0] = Str_GetLocalizedString("выкл|вкл", "off|on", "aus|an", "wył.|wł.");

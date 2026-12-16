@@ -53,23 +53,6 @@ func void zUnBonusTrain_ModAttribute(var C_NPC oth, var int attrib, var int poin
     };
 };
 
-func string zUnBonusTrain_AttributeName(var int attrib)
-{
-    if (attrib == ATR_STRENGTH) { return "Strength"; }
-    else if (attrib == ATR_DEXTERITY) { return "Dexterity"; }
-    else if (attrib == ATR_MANA_MAX) { return "Mana"; };
-    return "Unknown";
-};
-
-func string zUnBonusTrain_TalentName(var int talent)
-{
-    if (talent == NPC_TALENT_1H) { return "One-Handed"; }
-    else if (talent == NPC_TALENT_2H) { return "Two-Handed"; }
-    else if (talent == NPC_TALENT_BOW) { return "Bow"; }
-    else if (talent == NPC_TALENT_CROSSBOW) { return "Crossbow"; };
-    return "Unknown";
-};
-
 func int B_TeachAttributePoints(var C_NPC slf, var C_NPC oth, var int attrib, var int points, var int teacherMAX)
 {
     if (!zUnBonusTrain_IsEnabled()) {
@@ -88,35 +71,18 @@ func int B_TeachAttributePoints(var C_NPC slf, var C_NPC oth, var int attrib, va
     var int diff;
     diff = realAttr - attr;
 
-    if (!zUnBonusTrain_TrainerMaxAgainstEffective()) {
-        zUnBonusTrain_ModAttribute(oth, attrib, diff);
-    };
+    zUnBonusTrain_ModAttribute(oth, attrib, diff);
 
     var int result;
     result = B_TeachAttributePoints_old(slf, oth, attrib, points, teacherMAX);
 
-    if (!zUnBonusTrain_TrainerMaxAgainstEffective()) {
-        zUnBonusTrain_ModAttribute(oth, attrib, -diff);
-    };
+    zUnBonusTrain_ModAttribute(oth, attrib, -diff);
 
     if (result == FALSE) {
         return FALSE;
     };
 
     B_RaiseRealAttributeLearnCounter(oth, attrib, points);
-
-    if (zUnBonusTrain_ShowStatsWhenTraining()) {
-        var string msg;
-        msg = ConcatStrings(zUnBonusTrain_AttributeName(attrib), " trained: ");
-        msg = ConcatStrings(msg, IntToString(realAttr));
-        msg = ConcatStrings(msg, " -> ");
-        msg = ConcatStrings(msg, IntToString(zUnBonusTrain_GetRealAttribute(oth, attrib)));
-        msg = ConcatStrings(msg, "   effective: ");
-        msg = ConcatStrings(msg, IntToString(attr));
-        msg = ConcatStrings(msg, " -> ");
-        msg = ConcatStrings(msg, IntToString(zUnBonusTrain_GetAttribute(oth, attrib)));
-        PrintScreen(msg, 5, 5, FONT_SCREEN, 5);
-    };
 
     return result;
 };
@@ -139,16 +105,12 @@ func int B_TeachFightTalentPercent(var C_NPC slf, var C_NPC oth, var int talent,
     var int diff;
     diff = realTalent - fightSkill;
 
-    if (!zUnBonusTrain_TrainerMaxAgainstEffective()) {
-        B_AddFightSkill(oth, talent, diff);
-    };
+    B_AddFightSkill(oth, talent, diff);
 
     var int result;
     result = B_TeachFightTalentPercent_old(slf, oth, talent, percent, teacherMAX);
 
-    if (!zUnBonusTrain_TrainerMaxAgainstEffective()) {
-        B_AddFightSkill(oth, talent, -diff);
-    };
+    B_AddFightSkill(oth, talent, -diff);
 
     if (result == FALSE) {
         return FALSE;
@@ -161,19 +123,6 @@ func int B_TeachFightTalentPercent(var C_NPC slf, var C_NPC oth, var int talent,
         raiseTo = 10 - realTalent + percent;
     };
     B_RaiseRealFightTalentPercent(oth, talent, raiseTo);
-
-    if (zUnBonusTrain_ShowStatsWhenTraining()) {
-        var string msg;
-        msg = ConcatStrings(zUnBonusTrain_TalentName(talent), " trained: ");
-        msg = ConcatStrings(msg, IntToString(realTalent));
-        msg = ConcatStrings(msg, " -> ");
-        msg = ConcatStrings(msg, IntToString(zUnBonusTrain_GetRealTalent(oth, talent)));
-        msg = ConcatStrings(msg, "   effective: ");
-        msg = ConcatStrings(msg, IntToString(fightSkill));
-        msg = ConcatStrings(msg, " -> ");
-        msg = ConcatStrings(msg, IntToString(zUnBonusTrain_GetHitChance(oth, talent)));
-        PrintScreen(msg, 5, 5, FONT_SCREEN, 5);
-    };
 
     return result;
 };

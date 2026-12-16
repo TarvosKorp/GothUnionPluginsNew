@@ -1,8 +1,6 @@
 // Shared state and output helpers.
 
 static bool g_unBonusTrainEnabled = true;
-static bool g_showStatsWhenTraining = false;
-static bool g_trainerMaxAgainstEffective = false;
 static bool g_showRealStatsInCharMenu = true;
 
 static void UnBonusTrainLog(const char* message) {
