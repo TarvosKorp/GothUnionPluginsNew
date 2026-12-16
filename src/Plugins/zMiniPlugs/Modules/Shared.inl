@@ -19,9 +19,7 @@ static const int MINI_AIV_WASDEFEATEDBYSC = 19;
 static zCArray<oCNpc*> g_strippedNpcs;
 
 static void MiniLog(const char* message) {
-    OutputDebugStringA("[zMiniPlugs] ");
-    OutputDebugStringA(message);
-    OutputDebugStringA("\n");
+    Union::StringANSI::Format("[zMiniPlugs] {0}", message).StdPrintLine();
 }
 
 static void MiniPrint(const char* message) {
