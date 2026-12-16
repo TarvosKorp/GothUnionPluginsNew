@@ -1,13 +1,26 @@
 #include <Union/Hook.h>
 #include <ZenGin/zGothicAPI.h>
 
-#ifdef __@PlatformSuffix@
-#define GOTHIC_NAMESPACE @GothicNamespace@
-#define ENGINE Engine_@PlatformSuffix@
-HOOKSPACE_WITH_SG_RC(@GothicNamespace@, GetGameVersion() == ENGINE, @SignatureResourceID@, "TXT");
+#ifdef __G1
+#define GOTHIC_NAMESPACE Gothic_I_Classic
+#define ENGINE Engine_G1
+#define ENGINE_G1_ACTIVE
+HOOKSPACE_WITH_SG_RC(Gothic_I_Classic, GetGameVersion() == ENGINE, 101, "TXT");
 #include "@IppFile@"
-#undef GOTHIC_NAMESPACE
+#undef ENGINE_G1_ACTIVE
 #undef ENGINE
+#undef GOTHIC_NAMESPACE
+#endif
+
+#ifdef __G2A
+#define GOTHIC_NAMESPACE Gothic_II_Addon
+#define ENGINE Engine_G2A
+#define ENGINE_G2A_ACTIVE
+HOOKSPACE_WITH_SG_RC(Gothic_II_Addon, GetGameVersion() == ENGINE, 104, "TXT");
+#include "@IppFile@"
+#undef ENGINE_G2A_ACTIVE
+#undef ENGINE
+#undef GOTHIC_NAMESPACE
 #endif
 
 HOOKSPACE(Global, true);
