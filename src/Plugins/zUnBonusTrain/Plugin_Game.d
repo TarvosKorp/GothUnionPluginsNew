@@ -194,6 +194,15 @@ func void B_RaiseAttribute(var C_NPC oth, var int attrib, var int points)
         diff = zUnBonusTrain_GetRealAttribute(oth, attrib) - oldReal;
         B_RaiseRealAttributeLearnCounter(oth, attrib, -diff);
     };
+
+    // Preserve the vanilla acrobatics unlock based on effective dexterity.
+    if (attrib == ATR_DEXTERITY) {
+        if ((zUnBonusTrain_GetAttribute(oth, ATR_DEXTERITY) >= 90)
+        && (Npc_GetTalentSkill(oth, NPC_TALENT_ACROBAT) == 0)) {
+            Npc_SetTalentSkill(oth, NPC_TALENT_ACROBAT, 1);
+            PrintScreen("Acrobatics learned", -1, 25, FONT_SCREEN, 2);
+        };
+    };
 };
 
 func void B_RaiseFightTalent(var C_NPC oth, var int talent, var int percent)
@@ -221,15 +230,9 @@ func void B_BlessAttribute(var C_NPC oth, var int attrib, var int points)
         return;
     };
 
-    var int oldReal;
-    oldReal = zUnBonusTrain_GetRealAttribute(oth, attrib);
-    B_BlessAttribute_old(oth, attrib, points);
-
-    if (oldReal != -1) {
-        var int diff;
-        diff = zUnBonusTrain_GetRealAttribute(oth, attrib) - oldReal;
-        B_RaiseRealAttributeLearnCounter(oth, attrib, -diff);
-    };
+    // The vanilla bless function delegates to B_RaiseAttribute.
+    // Reuse our wrapper once so the trained counter is corrected only once.
+    B_RaiseAttribute(oth, attrib, points);
 };
 
 // Some permanent bonuses bypass B_RaiseAttribute and write REAL_* directly.
