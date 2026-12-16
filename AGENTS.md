@@ -17,7 +17,7 @@
 - CMake must validate the selected profile against that metadata. M2 is allowed only when both G1 and G2A are declared.
 - Split features into focused `.inl` modules included by that plugin's `.ipp`. Keep local module includes relative to the including file.
 - Keep engine-specific behavior explicit with `ENGINE` / `GOTHIC_NAMESPACE` where necessary.
-- Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory.
+- Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory. `Plugin.d` is exported as `<PluginName>.d`; `Plugin_Game.d` is exported as `<PluginName>_Game.d`. Both must be included in loose artifacts and VDF packages.
 
 ## zMiniPlugs migration
 - Use the legacy `zMiniPlugs` branch as the behavioral reference.
