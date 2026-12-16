@@ -2,6 +2,7 @@
 // Gothic II: Night of the Raven only.
 
 #include <Windows.h>
+#include <Union/String.h>
 #include <cstdio>
 #include <cstring>
 
