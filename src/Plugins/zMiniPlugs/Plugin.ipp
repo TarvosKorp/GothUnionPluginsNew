@@ -11,7 +11,7 @@ namespace GOTHIC_NAMESPACE {
 #include "Modules/ImmortalOff.inl"
 #include "Modules/DelayedRoutines.inl"
 
-#if ENGINE == Engine_G1
+#ifdef __G1
 #include "Modules/Resurrect_G1.inl"
 #else
 #include "Modules/Resurrect_G2A.inl"
