@@ -37,7 +37,7 @@ The submodule revisions are pinned in the repository. Do not replace them with f
 Requirements:
 
 - Visual Studio 2022 with the Desktop development with C++ workload
-- CMake 3.21 or newer
+- CMake 3.26 or newer
 - Ninja
 - Git
 
