@@ -1,6 +1,18 @@
 #include <Union/Hook.h>
 #include <ZenGin/zGothicAPI.h>
 
+// The pinned Union API revision declares this overload but does not provide
+// its inline definition to dynamically linked plugins. Keep the implementation
+// local so signature resources can still be selected without statically
+// linking the entire Union API.
+namespace Union {
+inline HookSpace::HookSpace(bool (*condition)(), int resourceID, const char* type) {
+    Condition = condition;
+    GetCurrentInstance().Condition = condition;
+    SignatureFile::SwitchCurrentSignatureFile(resourceID, type);
+}
+} // namespace Union
+
 #ifdef __G1
 #define GOTHIC_NAMESPACE Gothic_I_Classic
 #define ENGINE Engine_G1
