@@ -1,4 +1,61 @@
+// ============================================================================
+// BEGIN LOCAL MODULE: Modules/ConsoleCommands.inl
+// ============================================================================
 // Custom console commands and autocomplete.
+
+static bool DeleteFocus() {
+    if (!player || !ogame)
+        return false;
+
+    oCWorld* world = ogame->GetGameWorld();
+    if (!world)
+        return false;
+
+    zCVob* focus = player->GetFocusVob();
+    if (!focus || focus == player)
+        return false;
+
+    oCNpc* npc = zDYNAMIC_CAST<oCNpc>(focus);
+    oCItem* item = zDYNAMIC_CAST<oCItem>(focus);
+
+    // Разрешаем безопасное удаление только предметов и NPC (живых и мёртвых)
+    if (!npc && !item)
+        return false;
+
+    if (npc) {
+        // Убираем NPC из списка снятого бессмертия, чтобы не хранить висячий указатель
+        g_strippedNpcs.Remove(npc);
+
+        // Убираем из очереди отложенного возврата к распорядку дня, если он там был
+        for (int i = 0; i < g_delayedCount; ) {
+            if (g_delayedRtns[i].npc == npc)
+                RemoveDelayed(i);
+            else
+                i++;
+        }
+
+        // Сбрасываем отображение распорядка (клавиша J), если оно привязано к этому NPC
+        if (ogame->showRoutineNpc == npc)
+            ogame->showRoutineNpc = nullptr;
+
+        // Прерываем текущие AI-действия и очищаем очередь сообщений перед удалением
+        npc->ClearEM();
+        npc->state.ClearAIState();
+
+        // Полностью очищаем инвентарь NPC (критично для Rockfeller, Itemfeller, itemhoshi и др.),
+        // чтобы сотни предметов не оставались висеть в глобальных списках мира (voblist_items)
+        npc->inventory2.ClearInventory();
+    }
+
+    // Снимаем фокус с объекта до его удаления из мира
+    if (player->GetFocusVob() == focus)
+        player->SetFocusVob(nullptr);
+
+    // Штатное удаление воба из мира (аналогично исчезновению трупов, стрел и подобранных предметов):
+    // отвязывает от BSP-дерева, списков мира (voblist_npcs / voblist_items) и корректно освобождает память.
+    world->RemoveVob(focus);
+    return true;
+}
 
 static void NormalizeCommand(const char* source, char* destination, int destinationSize) {
     int n = 0;
@@ -6,7 +63,7 @@ static void NormalizeCommand(const char* source, char* destination, int destinat
 
     for (const char* p = source; *p && n < destinationSize - 2; ++p) {
         char c = (char)std::tolower((unsigned char)*p);
-        if (c == ' ' || c == '\t') {
+        if (c == ' ' || c == '	') {
             pendingSpace = (n > 0);
             continue;
         }
@@ -43,6 +100,12 @@ static bool RunMiniCommand(const char* commandBuffer) {
     if (std::strcmp(commandBuffer, "cheat resurrect") == 0) {
         MiniPrint(ResurrectFocus() ? "cheat resurrect: done" : "cheat resurrect: no target");
         MiniLog("cheat resurrect");
+        return true;
+    }
+
+    if (std::strcmp(commandBuffer, "cheat delete") == 0) {
+        MiniPrint(DeleteFocus() ? "cheat delete: done" : "cheat delete: no target");
+        MiniLog("cheat delete");
         return true;
     }
 
@@ -90,6 +153,7 @@ static void EnsureConsoleHints() {
     zcon->Register("cheat control", "possess the focused NPC (key O)");
     zcon->Register("cheat window", "toggle window mode (key F3)");
     zcon->Register("cheat resurrect", "raise the dead NPC in focus (or the dead hero)");
+    zcon->Register("cheat delete", "safely remove the focused item or NPC from the world");
     zcon->Register("cheat marvin", "toggle marvin hotkeys without marvin mode");
 }
 
@@ -111,3 +175,6 @@ static void __fastcall Hook_oCNpc_OpenScreen_Status(oCNpc* self, void* edx) {
     ((NpcStatusFn)s_hookNpcOpenStatus)(self, edx);
 }
 #endif
+// ============================================================================
+// END LOCAL MODULE: Modules/ConsoleCommands.inl
+// ============================================================================
