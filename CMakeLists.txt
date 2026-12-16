@@ -31,16 +31,15 @@ endif()
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# By default template uses dynamically linked union-api target to avoid compatibility problems.
-# If you want to produce a standalone plugin, set this option to OFF
-set(GENERATE_UNION_API_DLL ON)
+# Keep Union API dynamically linked, matching the recommended Framework setup.
+# The installed Union runtime supplies UnionAPI.dll; build artifacts stay limited to plugin files.
+option(GENERATE_UNION_API_DLL "Build and link the dynamic Union API runtime" ON)
 
-# By default template generates .vdf with the .dll and files form \vdf\_Work and \vdf\System
-# If you want to produce only the .dll, set this option to OFF
-set(GENERATE_VDF ON)
+# VDF packaging is optional. The normal workflow publishes the plugin DLL and sidecar files.
+option(GENERATE_VDF "Generate a VDF package" OFF)
 
 if (GENERATE_UNION_API_DLL AND NOT GENERATE_VDF)
-	message(WARNING "GENERATE_UNION_API_DLL is ON but GENERATE_VDF is OFF. UnionAPI.dll won't be included in the release.")
+	message(STATUS "UnionAPI.dll is a runtime dependency supplied by the installed Union Framework.")
 endif()
 
 file(GLOB_RECURSE IPP_FILES CONFIGURE_DEPENDS
