@@ -5,7 +5,7 @@ static void NormalizeCommand(const char* source, char* destination, int destinat
     bool pendingSpace = false;
 
     for (const char* p = source; *p && n < destinationSize - 2; ++p) {
-        char c = (char)tolower((unsigned char)*p);
+        char c = (char)std::tolower((unsigned char)*p);
         if (c == ' ' || c == '\t') {
             pendingSpace = (n > 0);
             continue;
@@ -25,7 +25,7 @@ static bool RunMiniCommand(const char* commandBuffer) {
     if (!g_consoleAdds)
         return false;
 
-    if (strcmp(commandBuffer, "cheat control") == 0) {
+    if (std::strcmp(commandBuffer, "cheat control") == 0) {
         g_controlPending = true;
         g_controlWait = 0;
         MiniPrint("cheat control");
@@ -33,20 +33,20 @@ static bool RunMiniCommand(const char* commandBuffer) {
         return true;
     }
 
-    if (strcmp(commandBuffer, "cheat window") == 0) {
+    if (std::strcmp(commandBuffer, "cheat window") == 0) {
         PressMarvinKey(KEY_F3);
         MiniPrint("cheat window");
         MiniLog("cheat window");
         return true;
     }
 
-    if (strcmp(commandBuffer, "cheat resurrect") == 0) {
+    if (std::strcmp(commandBuffer, "cheat resurrect") == 0) {
         MiniPrint(ResurrectFocus() ? "cheat resurrect: done" : "cheat resurrect: no target");
         MiniLog("cheat resurrect");
         return true;
     }
 
-    if (strcmp(commandBuffer, "cheat marvin") == 0) {
+    if (std::strcmp(commandBuffer, "cheat marvin") == 0) {
         g_marvinKeysOn = !g_marvinKeysOn;
         MiniPrint(g_marvinKeysOn ? "cheat marvin: ON" : "cheat marvin: OFF");
         MiniLog("cheat marvin");
