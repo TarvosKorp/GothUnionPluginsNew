@@ -28,11 +28,8 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Checkout repository and dependencies
+      - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          submodules: recursive
-          lfs: true
       - name: Validate plugin target
         shell: pwsh
         env:
@@ -56,6 +53,11 @@ jobs:
             throw "Plugin $env:PLUGIN does not support $env:ENGINE. Supported engines: $list. M2 requires both G1 and G2A."
           }
           Write-Host "Validated $env:PLUGIN for $env:ENGINE."
+      - name: Checkout dependencies
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          lfs: true
       - name: Set up MSVC
         uses: ./.github/actions/msvc-dev-cmd
         with:
