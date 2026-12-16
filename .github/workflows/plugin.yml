@@ -1,32 +1,32 @@
-name: "Build Plugin"
+name: Build Plugin
 
 on:
-  push:
-    tags:
-      - '*'
-
   workflow_dispatch:
     inputs:
-      version:
-        description: "Plugin version"
+      plugin:
+        description: Plugin to build
         required: true
-        type: string
-
-      create_release:
-        description: "Create release"
+        type: choice
+        options:
+          - zMiniPlugs
+      engine:
+        description: Target engine
         required: true
-        default: false
-        type: boolean
+        type: choice
+        options:
+          - G1
+          - G2A
+          - M2
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  plugin:
+  build:
     runs-on: windows-latest
 
     steps:
-      - name: Check out repository
+      - name: Checkout repository and dependencies
         uses: actions/checkout@v7
         with:
           submodules: recursive
@@ -37,49 +37,49 @@ jobs:
         with:
           arch: x86
 
-      - name: Determine version
+      - name: Configure
+        shell: pwsh
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          ENGINE: ${{ inputs.engine }}
         run: |
-          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
-            $version = "${{ inputs.version }}"
-          } else {
-            $version = "${{ github.ref_name }}"
+          $preset = "$env:ENGINE-Release"
+          cmake . --preset $preset -DPLUGIN="$env:PLUGIN"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "BUILD_PRESET=$preset" >> $env:GITHUB_ENV
+
+      - name: Build
+        shell: pwsh
+        run: |
+          cmake --build --preset "$env:BUILD_PRESET"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Collect plugin files
+        shell: pwsh
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          ENGINE: ${{ inputs.engine }}
+        run: |
+          $buildDir = "out/build/$env:BUILD_PRESET"
+          $artifactDir = "artifact"
+          New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
+
+          $dll = Join-Path $buildDir "$env:PLUGIN.dll"
+          if (-not (Test-Path $dll)) {
+            throw "Plugin DLL not found: $dll"
           }
+          Copy-Item $dll $artifactDir
 
-          echo "PROJECT_VERSION=$version" >> $env:GITHUB_ENV
-          echo "Version: $version"
+          $pluginDir = "src/Plugins/$env:PLUGIN"
+          Get-ChildItem -Path $pluginDir -Recurse -File |
+            Where-Object { $_.Extension -in @(".d", ".ini") } |
+            ForEach-Object { Copy-Item $_.FullName $artifactDir }
 
-      - name: Compile plugin
-        run: |
-          cmake . --preset MP-Release -DPROJECT_VERSION="${{ env.PROJECT_VERSION }}"
-          cmake --build --preset MP-Release
+          Get-ChildItem $artifactDir -File | Select-Object Name, Length
 
-      - name: Find plugin
-        run: |
-          # Find VDF first, fallback to DLL
-          $plugin_path = Get-ChildItem -Recurse -Include *.vdf, *.dll -File |
-            Sort-Object { $_.Extension -eq ".vdf" } -Descending |
-            Select-Object -First 1 -ExpandProperty FullName
-
-          echo "Found plugin path: $plugin_path"
-
-          # Normalize path
-          $root = (Resolve-Path ".").Path + "\"
-          $plugin_path = $plugin_path.Replace($root, "")
-          $plugin_path = $plugin_path.Replace("\", "/")
-
-          echo "plugin_path=$plugin_path" >> $env:GITHUB_ENV
-
-      - name: Upload plugin as artifact
-        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.create_release }}
+      - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: plugin-${{ env.PROJECT_VERSION }}
-          path: ${{ env.plugin_path }}
-
-      - name: Release Plugin
-        if: ${{ github.event_name == 'push' || inputs.create_release }}
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ env.PROJECT_VERSION }}
-          body_path: CHANGELOG.md
-          files: ${{ env.plugin_path }}
+          name: ${{ inputs.plugin }}-${{ inputs.engine }}
+          path: artifact/*
+          if-no-files-found: error
