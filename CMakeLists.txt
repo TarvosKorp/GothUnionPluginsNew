@@ -76,6 +76,7 @@ target_include_directories(${CMAKE_PROJECT_NAME}
 		"${CMAKE_CURRENT_SOURCE_DIR}/include"
 	PRIVATE
 		"${CMAKE_CURRENT_SOURCE_DIR}/src"
+		"${PLUGIN_DIR}"
 )
 
 target_include_directories(${CMAKE_PROJECT_NAME}
