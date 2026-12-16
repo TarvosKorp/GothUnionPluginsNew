@@ -53,11 +53,11 @@ When **VDF** is enabled, the artifact contains an engine-specific VDF: `<PluginN
 - `UnionAPI.dll` in `System/Autorun`
 - Plugin `.d` injection scripts in `System/Autorun`, if present
 - Plugin `.ini` configuration in `System`, if present
-- Additional files placed under `vdf/_Work` and `vdf/System`
+- Additional files from the selected plugin's `Resources/_Work` and `Resources/System` directories, when present
 
-All-cpp source files remain separate in the artifact root and are never packed into the VDF. For `zWounded`, enable **VDF** so the animation resources are packaged together with the plugin.
+All-cpp source files remain separate in the artifact root and are never packed into the VDF. Plugin resources are included in the VDF automatically when VDF packaging is selected.
 
-When VDF is disabled, the artifact contains the engine-named DLL and any plugin `.d` / `.ini` sidecar files. The workflow is manual-only.
+When VDF is disabled, the artifact contains the engine-named DLL, root-level plugin `.d` / `.ini` sidecar files, and the complete contents of the selected plugin's `Resources` directory copied to the ZIP artifact root with its directory structure preserved. For example, `Resources/_Work/DATA/ANIMS` becomes `_Work/DATA/ANIMS` in the archive. Plugins without resource files produce no resource directories. The workflow is manual-only.
 
 ## Local build
 Requirements: Visual Studio 2022 with Desktop development with C++, CMake 3.26+, Ninja, and Git.
