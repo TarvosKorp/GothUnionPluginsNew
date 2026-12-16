@@ -7,35 +7,45 @@ static void CleanupNpcVisualsAndEquipment(oCNpc* npc) {
     if (!npc)
         return;
 
-    // 1. Останавливаем активные визуальные эффекты (oCVisualFX / PFX), висящие на самом NPC
-    // (например, горение, заморозка, ауры, магические щиты и эффекты заклинаний).
-    for (int i = npc->activeVobFX.GetNumInList() - 1; i >= 0; i--) {
-        oCVisualFX* vfx = npc->activeVobFX[i];
-        if (vfx)
-            vfx->Stop(1);
+    // 1. В Gothic II (и G2A) у oCItem есть собственный PFX-эффект (например, свечение магического арбалета).
+    // В Gothic I этого поля и метода RemoveEffect() нет.
+#ifndef ENGINE_G1_ACTIVE
+    auto clearItemEffect = [](oCItem* it) {
+        if (it)
+            it->RemoveEffect();
+    };
+#else
+    auto clearItemEffect = [](oCItem*) {};
+#endif
+
+    // 2. Снимаем активное оружие и броню через штатные методы oCNpc
+    oCItem* weapon = npc->GetWeapon();
+    if (weapon) {
+        clearItemEffect(weapon);
+        npc->UnequipItem(weapon);
     }
 
-    // 2. Снимаем всё экипированное снаряжение до очистки инвентаря, чтобы движок штатно
-    // вызвал RemoveEffect() / UnEquipItem() и погасил PFX-эффекты на слотах модели
-    // (например, свечение магического арбалета на спине у itemhoshi).
-    oCItem* weapon = npc->GetWeapon();
-    if (weapon)
-        npc->UnequipItem(weapon);
-
     oCItem* ranged = npc->GetEquippedRangedWeapon();
-    if (ranged)
+    if (ranged) {
+        clearItemEffect(ranged);
         npc->UnequipItem(ranged);
+    }
 
     oCItem* melee = npc->GetEquippedMeleeWeapon();
-    if (melee)
+    if (melee) {
+        clearItemEffect(melee);
         npc->UnequipItem(melee);
+    }
 
     oCItem* armor = npc->GetEquippedArmor();
-    if (armor)
+    if (armor) {
+        clearItemEffect(armor);
         npc->UnequipItem(armor);
+    }
 
-    // Дополнительно проходим по всем слотам инвентаря на случай других экипированных предметов
-    // (щиты, шлемы, пояса, амулеты, кольца, руны и свитки) и гасим их возможные эффекты.
+    // 3. Проходим по общему списку инвентаря (в G2A категории упразднены, поэтому GetNumItemsInCategory()
+    // и GetItem(index) вызываются без аргумента категории).
+#ifdef ENGINE_G1_ACTIVE
     for (int cat = 0; cat < INV_MAX; cat++) {
         int count = npc->inventory2.GetNumItemsInCategory(cat);
         for (int i = count - 1; i >= 0; i--) {
@@ -45,12 +55,22 @@ static void CleanupNpcVisualsAndEquipment(oCNpc* npc) {
 
             if (invItem->HasFlag(ITM_FLAG_ACTIVE))
                 npc->UnequipItem(invItem);
-
-            invItem->RemoveEffect();
         }
     }
+#else
+    int count = npc->inventory2.GetNumItemsInCategory();
+    for (int i = count - 1; i >= 0; i--) {
+        oCItem* invItem = npc->inventory2.GetItem(i);
+        if (!invItem)
+            continue;
 
-    // 3. Очищаем очередь сообщений ещё раз, так как UnequipItem мог поставить анимацию убирания оружия.
+        clearItemEffect(invItem);
+        if (invItem->HasFlag(ITM_FLAG_ACTIVE))
+            npc->UnequipItem(invItem);
+    }
+#endif
+
+    // 4. Очищаем очередь сообщений (UnequipItem мог поставить анимацию убирания оружия).
     npc->ClearEM();
 }
 
@@ -93,15 +113,16 @@ static bool DeleteFocus() {
         npc->ClearEM();
         npc->state.ClearAIState();
 
-        // Гасим активные VFX на NPC, снимаем экипировку и убираем эффекты с предметов
+        // Снимаем экипировку и убираем эффекты с предметов до очистки инвентаря
         CleanupNpcVisualsAndEquipment(npc);
 
         // Полностью очищаем инвентарь NPC (критично для Rockfeller, Itemfeller, itemhoshi и др.),
         // чтобы сотни предметов не оставались висеть в глобальных списках мира (voblist_items)
         npc->inventory2.ClearInventory();
     } else if (item) {
-        // На случай, если у отдельно лежащего предмета запущен кастомный PFX-эффект
+#ifndef ENGINE_G1_ACTIVE
         item->RemoveEffect();
+#endif
     }
 
     // Снимаем фокус с объекта до его удаления из мира
