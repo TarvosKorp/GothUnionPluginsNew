@@ -121,7 +121,7 @@ jobs:
             $resourcesDir = Join-Path $pluginDir "Resources"
             if (Test-Path $resourcesDir -PathType Container) {
               $resourcesRoot = (Resolve-Path $resourcesDir).Path
-              Get-ChildItem -Path $resourcesRoot -Recurse -File | ForEach-Object {
+              Get-ChildItem -Path $resourcesRoot -Recurse -File -Force | ForEach-Object {
                 $relativePath = $_.FullName.Substring($resourcesRoot.Length).TrimStart([char[]]@('\', '/'))
                 $destination = Join-Path $artifactDir $relativePath
                 $destinationDirectory = Split-Path -Parent $destination
@@ -139,5 +139,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.plugin }}-${{ inputs.engine }}
-          path: artifact/*
+          path: artifact/
           if-no-files-found: error
