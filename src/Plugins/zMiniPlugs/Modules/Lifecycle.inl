@@ -100,25 +100,25 @@ static void __fastcall Hook_oCGame_LoadSavegame(oCGame* self, void* vtable, int 
 static void __fastcall Hook_oCGame_ChangeLevel(oCGame* self, void* vtable, const zSTRING& levelPath, const zSTRING& startPoint);
 
 static auto s_hookOGameInit =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::Init), &Hook_oCGame_Init);
+    Union::CreateHook(SIGNATURE_OF(&oCGame::Init), &Hook_oCGame_Init, Union::HookType::Hook_Detours);
 
 static auto s_hookOGameDone =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::Done), &Hook_oCGame_Done);
+    Union::CreateHook(SIGNATURE_OF(&oCGame::Done), &Hook_oCGame_Done, Union::HookType::Hook_Detours);
 
 static auto s_hookOGameRender =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::Render), &Hook_oCGame_Render);
+    Union::CreateHook(SIGNATURE_OF(&oCGame::Render), &Hook_oCGame_Render, Union::HookType::Hook_Detours);
 
 static auto s_hookOGameWriteSavegame =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::WriteSavegame), &Hook_oCGame_WriteSavegame);
+    Union::CreateHook(SIGNATURE_OF(&oCGame::WriteSavegame), &Hook_oCGame_WriteSavegame, Union::HookType::Hook_Detours);
 
 static auto s_hookOGameLoadGame =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::LoadGame), &Hook_oCGame_LoadGame);
+    Union::CreateHook(SIGNATURE_OF(&oCGame::LoadGame), &Hook_oCGame_LoadGame, Union::HookType::Hook_Detours);
 
 static auto s_hookOGameLoadSavegame =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::LoadSavegame), &Hook_oCGame_LoadSavegame);
+    Union::CreateHook(SIGNATURE_OF(&oCGame::LoadSavegame), &Hook_oCGame_LoadSavegame, Union::HookType::Hook_Detours);
 
 static auto s_hookOGameChangeLevel =
-    Union::CreateHook(SIGNATURE_OF(&oCGame::ChangeLevel), &Hook_oCGame_ChangeLevel);
+    Union::CreateHook(SIGNATURE_OF(&oCGame::ChangeLevel), &Hook_oCGame_ChangeLevel, Union::HookType::Hook_Detours);
 
 static void __fastcall Hook_oCGame_Init(oCGame* self, void* vtable) {
     ((OGameVoidFn)s_hookOGameInit)(self, vtable);
