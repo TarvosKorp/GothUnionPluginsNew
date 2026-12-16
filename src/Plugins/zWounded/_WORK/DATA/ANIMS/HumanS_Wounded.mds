@@ -1,0 +1,873 @@
+Model ("HuS")
+{
+	meshAndTree ("Hum_Body_Naked0.ASC" DONT_USE_MESH)
+	aniEnum
+	{
+////////////
+//Disables//––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+////////////
+			AniDisable		("t_stand_2_jump")
+			AniDisable		("t_RunL_2_Jump")
+			AniDisable		("t_RunR_2_Jump")
+			AniDisable		("t_FistRunL_2_Jump")
+			AniDisable		("t_FistRunR_2_Jump")
+			AniDisable		("t_1HRunL_2_Jump")
+			AniDisable		("t_1HRunR_2_Jump")
+			AniDisable		("t_2HRunL_2_Jump")
+			AniDisable		("t_2HRunR_2_Jump")
+			AniDisable		("t_MagRunL_2_Jump")
+			AniDisable		("t_MagRunR_2_Jump")
+			AniDisable		("t_BowRunL_2_Jump")
+			AniDisable		("t_BowRunR_2_Jump")
+			AniDisable		("t_CBowRunL_2_Jump")
+			AniDisable		("t_CBowRunR_2_Jump")
+			AniDisable		("s_jump")
+			AniDisable		("t_jump_2_Stand")
+			AniDisable		("s_Sneak")
+			AniDisable		("t_Run_2_Sneak")
+			AniDisable		("t_Walk_2_Sneak")
+			AniDisable		("t_RunL_2_SneakL")
+			AniDisable		("t_WalkL_2_SneakL")
+			AniDisable		("s_FistSneak")
+			AniDisable		("t_FistRun_2_FistSneak")
+			AniDisable		("t_FistWalk_2_FistSneak")
+			AniDisable		("t_FistRunL_2_FistSneakL")
+			AniDisable		("s_1HSneak")
+			AniDisable		("t_1HRun_2_1HSneak")
+			AniDisable		("t_1HWalk_2_1HSneak")
+			AniDisable		("t_1HRunL_2_1HSneakL")
+			AniDisable		("s_2HSneak")
+			AniDisable		("t_2HRun_2_2HSneak")
+			AniDisable		("t_2HWalk_2_2HSneak")
+			AniDisable		("t_2HRunL_2_2HSneakL")
+			AniDisable		("s_BowSneak")
+			AniDisable		("t_BowRun_2_BowSneak")
+			AniDisable		("t_BowWalk_2_BowSneak")
+			AniDisable		("t_BowRunL_2_BowSneakL")
+			AniDisable		("s_CBowSneak")
+			AniDisable		("t_CBowRun_2_CBowSneak")
+			AniDisable		("t_CBowWalk_2_CBowSneak")
+			AniDisable		("t_CBowRunL_2_CBowSneakL")
+			AniDisable		("s_MagSneak")
+			AniDisable		("t_MagRun_2_MagSneak")
+			AniDisable		("t_MagRunL_2_MagSneakL")
+			AniDisable		("t_MagRun_2_PyrShoot")
+			AniDisable		("t_MagRun_2_SckShoot")
+			AniDisable		("t_Potion_Random_1")
+			AniDisable		("t_Potion_Random_2")
+			AniDisable		("t_Potion_Random_3")
+/////////////
+//Movements//–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+/////////////
+			ani			("s_Run"			1	"s_Run"				0.1	0.1	MI	"HumWound_Amb.ASC"		F	0	50	FPS:5)
+			ani			("t_Run_2_RunL"			1	"s_RunL"			0.0	0.0	M.	"HumWound_Run.ASC"		F	0	14)
+			ani			("s_RunL"			1	"s_RunL"			0.0	0.1	M.	"HumWound_Run.ASC"		F	15	35)
+			{
+				*eventSFXGrnd	(21	"Run")
+				*eventSFXGrnd	(34	"Run")
+			}
+			ani			("t_RunL_2_Run"			1	"s_Run"				0.0	0.0	M.	"HumWound_Run.ASC"		F	36	42)
+			aniBlend			("t_RunR_2_Run"				"s_Run"				0.2	0.2)
+			ani			("t_JumpB"			1	"s_Run"				0.0	0.2	M.	"HumWound_JumpB.ASC"		F	0	20)
+			{
+				*eventSFXGrnd  	(11 "Run")
+				*eventSFXGrnd  	(19 "Run")
+			}
+			ani			("t_RunTurnL"			20	"t_RunTurnL"			0.2	0.2	M.	"HumWound_Turn.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(11	"Turn")
+				*eventSFXGrnd	(20	"Turn")
+			}
+			ani			("t_RunTurnR"			20	"t_RunTurnR"			0.2	0.2	M.	"HumWound_Turn.ASC"		F	21	42)
+			{
+				*eventSFXGrnd	(31	"Turn")
+				*eventSFXGrnd	(42	"Turn")
+			}
+			aniAlias			("s_Walk"			1	"s_Walk"				0.1	0.1	MI	"s_Run"				F)
+			ani			("t_Walk_2_WalkL"		1	"s_WalkL"			0.0	0.0	M.	"HumWound_Walk.ASC"		F	0	14)
+			ani			("s_WalkL"		1	"s_WalkL"			0.0	0.1	M.	"HumWound_Walk.ASC"		F	15	40)
+			{
+				*eventSFXGrnd	(15	"Run")
+				*eventSFXGrnd	(26	"Run")
+			}
+			ani			("t_WalkL_2_Walk"		1	"s_Walk"			0.0	0.0	M.	"HumWound_Walk.ASC"		F	41	53)
+			aniAlias		("t_WalkR_2_Walk"		1	"s_Walk"			0.1	0.1	M.	"t_WalkL_2_Walk"		F)
+			aniAlias		("t_Walk_2_WalkBL"		1	"s_WalkBL"			0.1	0.1	M.	"t_walkL_2_Walk"		R)
+			aniAlias		("s_WalkBL"			1	"s_WalkBL"			0.1	0.1	M.	"s_WalkL"			R)
+			aniAlias		("t_WalkBL_2_Walk"		1	"s_Walk"			0.1	0.1	M.	"t_WalkL_2_Walk"		R)
+			aniAlias		("t_WalkBR_2_Walk"		1	"s_Walk"			0.1	0.1	M.	"t_WalkL_2_Walk"		R)
+			aniBlend		("t_Run_2_Walk"				"s_Walk"			0.2	0.2)
+			aniBlend		("t_Walk_2_Run"				"s_Run"				0.2	0.2)
+			aniBlend		("t_RunL_2_WalkL"			"s_WalkL"			0.2	0.2)
+			aniBlend		("t_WalkL_2_RunL"			"s_RunL"			0.2	0.2)
+			aniAlias		("t_WalkTurnL"			20	"t_WalkTurnL"			0.2	0.2	M.	"t_RunTurnL"			F)
+			aniAlias		("t_WalkTurnR"			20	"t_WalkTurnR"			0.2	0.2	M.	"t_RunTurnR"			F)
+			ani			("t_RunStrafeR"			1	"t_RunStrafeR"			0.1	0.1	M.	"HumWound_Strafe.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(12	"Run")
+				*eventSFXGrnd	(20	"Run")
+			}
+			aniAlias		("t_RunStrafeL"			1	"t_RunStrafeL"			0.1	0.1	M.	"t_RunStrafeR"			R)
+			aniAlias		("t_WalkStrafeL"		1	"t_WalkStrafeL"			0.1	0.1	M.	"t_RunStrafeR"			R)
+			aniAlias		("t_WalkStrafeR"		1	"t_WalkStrafeR"			0.1	0.1	M.	"t_RunStrafeR"			F)
+			ani			("t_FallDn_2_Stand"		1	""				0.0	0.2	M.	"HumWound_JumpFall.ASC"		F	0	16)
+			{
+				*eventSFX	(3	"M_FALL_SMALL"	EMPTY_SLOT	)
+			}
+			ani			("t_Fallen_2_Stand"		1	""				0.0 	0.2 	M.	"HumWound_Fall.ASC"		F	10	35)
+			ani			("t_FallenB_2_Stand"		1	""				0.0 	0.2 	M.	"HumWound_FallB.ASC"		F	23	46)
+			{
+				*eventSFXGrnd	(30	"Run")
+				*eventSFXGrnd	(37	"Run")
+			}
+			ani			("t_Stumble"			1	""				0.1 	0.1 	M.	"HumWound_Stumble.ASC"		F	0	10)
+			{
+				*eventMMStartAni (0	"T_HURT")
+				*eventMMStartAni (7	"S_NEUTRAL")
+				*eventSFXGrnd	(5	"Run")
+				*eventSFXGrnd	(9	"Run")
+			}
+			ani			("t_StumbleB"			1	""				0.1 	0.1 	M.	"HumWound_Stumble.ASC"		R	0	10)
+			{
+				*eventMMStartAni (0	"S_NEUTRAL")
+				*eventMMStartAni (7	"T_HURT")
+				*eventSFXGrnd	(5	"Run")
+				*eventSFXGrnd	(9	"Run")
+			}
+			ani			("t_DeadB"			1	"s_DeadB"			0.2 	0.0 	M.	"HumWound_FallB.ASC"		F	 0	21)
+			{
+				*eventMMStartAni (4	"T_HURT")
+				*eventSFX	(10	"M_FALL_SMALL"	EMPTY_SLOT	)
+			}
+			ani			("c_Stand_2_IGet_1"		1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	0	12)
+			ani			("c_Stand_2_IGet_2"		1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	28	40)
+			ani			("c_Stand_2_IGet_3"		1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	56	68)
+			aniComb			("t_Stand_2_IGet"		1	"s_IGet"			0.1	0.0	M.	"c_Stand_2_IGet_"			3)
+			ani			("c_IGet_1"			1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	13	13)
+			ani			("c_IGet_2"			1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	41	41)
+			ani			("c_IGet_3"			1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	69	69)
+			aniComb			("s_IGet"			1	"s_IGet"			0.0	0.0	M.	"c_IGet_"				3)
+			ani			("c_IGet_2_Stand_1"		1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	14	28)
+			ani			("c_IGet_2_Stand_2"		1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	42	56)
+			ani			("c_IGet_2_Stand_3"		1	""				0.0	0.0	.	"HumWound_ItemGet.asc"		F	70	84)
+			aniComb			("t_IGet_2_Stand"		1	""				0.0	0.1	M.	"c_IGet_2_Stand_"			3)
+			ani			("t_Stand_2_IDrop"		1	"s_IDrop"			0.1 	0.0 	M.	"HumWound_ItemDrop.asc"		F	0	13)
+			ani			("s_IDrop"			1	"s_IDrop"			0.0 	0.0 	M.	"HumWound_ItemDrop.asc"		F	14	14)
+			ani			("t_IDrop_2_Stand"		1	""				0.0 	0.1 	M.	"HumWound_ItemDrop.asc"		F	15	18)
+			ani			("t_potionfast_Stand_2_S0"	1	"s_potionfast_S0"		0.1	0.0	M.	"HumWound_Potion.ASC"		F	0	6)
+			{
+				*eventTag	(6	"DEF_INSERT_ITEM"		"ZS_RightHAND")
+			}
+			ani			("s_potionfast_S0"		1	"s_potionfast_S0"		0.0	0.0	M.	"HumWound_Potion.ASC"		F	7	7)
+			ani			("t_potionfast_S0_2_Stand"	1	""				0.0	0.1	M.	"HumWound_Potion.ASC"		F	8	39)
+			{
+				*eventSFX	(21	"DrinkBottle"	R:1000	)
+				*eventTag	(36	"DEF_DESTROY_ITEM")
+			}
+			aniAlias		("t_Potion_Stand_2_S0"		1	"s_Potion_S0"			0.1	0.1	M.	"t_potionfast_Stand_2_S0"	F)
+			{
+				*eventTag	(6	"DEF_INSERT_ITEM"		"ZS_RightHAND")
+			}
+			aniAlias		("s_Potion_S0"			1	"s_Potion_S0"			0.0	0.0	M.	"s_potionfast_S0"		F)
+			aniAlias		("t_Potion_S0_2_Stand"		1	""				0.0	0.2	M.	"t_potionfast_S0_2_Stand"	F)
+			{
+				*eventSFX	(21	"DrinkBottle"	R:1000	)
+				*eventTag	(36	"DEF_DESTROY_ITEM")
+			}
+///////////////////
+//Armed Movements//–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+///////////////////
+			ani			("s_FistRun"			1	"s_FistRun"			0.1	0.1	MI	"HumWound_FistAmb.ASC"		F	0	50	FPS:5)
+			ani			("t_FistRun_2_FistRunL"		1	"s_FistRunL"			0.0	0.0	M.	"HumWound_FistRun.ASC"		F	0	14)
+			ani			("s_FistRunL"			1	"s_FistRunL"			0.0	0.1	M.	"HumWound_FistRun.ASC"		F	15	35)
+			{
+				*eventSFXGrnd	(21	"Run")
+				*eventSFXGrnd	(34	"Run")
+			}
+			ani			("t_FistRunL_2_FistRun"		1	"s_FistRun"			0.0	0.0	M.	"HumWound_FistRun.ASC"		F	36	42)
+			ani			("t_FistJumpB"			1	"s_FistRun"			0.0	0.2	M.	"HumWound_FistJumpB.ASC"	F	0	20)
+			{
+				*eventSFXGrnd  	(11 "Run")
+				*eventSFXGrnd  	(19 "Run")
+			}
+			aniAlias		("s_FistWalk"			1	"s_FistWalk"			0.1	0.1	MI	"s_FistRun"			F)
+			ani			("t_FistWalk_2_FistWalkL"	1	"s_FistWalkL"			0.0	0.0	M.	"HumWound_FistWalk.ASC"		F	0	14)
+			ani			("s_FistWalkL"			1	"s_FistWalkL"			0.0	0.1	M.	"HumWound_FistWalk.ASC"		F	15	40)
+			{
+				*eventSFXGrnd	(15	"Run")
+				*eventSFXGrnd	(26	"Run")
+			}
+			ani			("t_FistWalkL_2_FistWalk"	1	"s_FistWalk"			0.0	0.0	M.	"HumWound_FistWalk.ASC"		F	41	53)
+			aniAlias		("t_FistWalkR_2_FistWalk"	1	"s_FistWalk"			0.1	0.1	M.	"t_FistWalkL_2_FistWalk"	F)
+			aniAlias		("t_FistWalk_2_FistWalkBL"	1	"s_FistWalkBL"			0.1	0.1	M.	"t_FistWalkL_2_FistWalk"	R)
+			aniAlias		("s_FistWalkBL"			1	"s_FistWalkBL"			0.1	0.1	M.	"s_FistWalkL"			R)
+			aniAlias		("t_FistWalkBL_2_FistWalk"	1	"s_FistWalk"			0.1	0.1	M.	"t_FistWalkL_2_FistWalk"	R)
+			aniAlias		("t_FistWalkBR_2_FistWalk"	1	"s_FistWalk"			0.1	0.1	M.	"t_FistWalkL_2_FistWalk"	R)
+			ani			("t_FistRunTurnL"		20	"t_FistRunTurnL"		0.2	0.2	M.	"HumWound_FistTurn.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(11	"Turn")
+				*eventSFXGrnd	(20	"Turn")
+			}
+			ani			("t_FistRunTurnR"		20	"t_FistRunTurnR"		0.2	0.2	M.	"HumWound_FistTurn.ASC"		F	21	42)
+			{
+				*eventSFXGrnd	(31	"Turn")
+				*eventSFXGrnd	(42	"Turn")
+			}
+			aniAlias		("t_FistWalkTurnL"		20	"t_FistWalkTurnL"		0.2	0.2	M.	"t_FistRunTurnL"		F)
+			aniAlias		("t_FistWalkTurnR"		20	"t_FistWalkTurnR"		0.2	0.2	M.	"t_FistRunTurnR"		F)
+			ani			("t_FistRunStrafeR"		1	"t_FistRunStrafeR"		0.1	0.1	M.	"HumWound_FistStrafe.ASC"	F	0	20)
+			{
+				*eventSFXGrnd	(12	"Run")
+				*eventSFXGrnd	(20	"Run")
+			}
+			aniAlias		("t_FistRunStrafeL"		1	"t_FistRunStrafeL"		0.1	0.1	M.	"t_FistRunStrafeR"		R)
+			aniAlias		("t_FistWalkStrafeL"		1	"t_FistWalkStrafeL"		0.1	0.1	M.	"t_FistRunStrafeR"		R)
+			aniAlias		("t_FistWalkStrafeR"		1	"t_FistWalkStrafeR"		0.1	0.1	M.	"t_FistRunStrafeR"		F)
+			aniBlend		("t_FistRunR_2_FistRun"			"s_FistRun"			0.2	0.2)
+			aniBlend		("t_FistRun_2_FistWalk"			"s_FistWalk"			0.2	0.2)
+			aniBlend		("t_FistWalk_2_FistRun"			"s_FistRun"			0.2	0.2)
+			aniBlend		("t_FistRunL_2_FistWalkL"		"s_FistWalkL"			0.2	0.2)
+			aniBlend		("t_FistWalkL_2_FistRunL"		"s_FistRunL"			0.2	0.2)
+			ani			("s_1HRun"			1	"s_1HRun"			0.1	0.1	MI	"HumWound_1HAmb.ASC"		F	0	50	FPS:5)
+			ani			("t_1HRun_2_1HRunL"		1	"s_1HRunL"			0.0	0.0	M.	"HumWound_1HRun.ASC"		F	0	14)
+			ani			("s_1HRunL"			1	"s_1HRunL"			0.0	0.1	M.	"HumWound_1HRun.ASC"		F	15	35)
+			{
+				*eventSFXGrnd	(21	"Run")
+				*eventSFXGrnd	(34	"Run")
+			}
+			ani			("t_1HRunL_2_1HRun"		1	"s_1HRun"			0.0	0.0	M.	"HumWound_1HRun.ASC"		F	36	42)
+			ani			("t_1HJumpB"			1	"s_1HRun"			0.0	0.2	M.	"HumWound_1HJumpB.ASC"		F	0	20)
+			{
+				*eventSFXGrnd  	(11 "Run")
+				*eventSFXGrnd  	(19 "Run")
+			}
+			aniAlias		("s_1HWalk"			1	"s_1HWalk"			0.1	0.1	MI	"s_1HRun"			F)
+			ani			("t_1HWalk_2_1HWalkL"		1	"s_1HWalkL"			0.0	0.0	M.	"HumWound_1HWalk.ASC"		F	0	14)
+			ani			("s_1HWalkL"			1	"s_1HWalkL"			0.0	0.1	M.	"HumWound_1HWalk.ASC"		F	15	40)
+			{
+				*eventSFXGrnd	(15	"Run")
+				*eventSFXGrnd	(26	"Run")
+			}
+			ani			("t_1HWalkL_2_1HWalk"		1	"s_1HWalk"			0.0	0.0	M.	"HumWound_1HWalk.ASC"		F	41	53)
+			aniAlias		("t_1HWalkR_2_1HWalk"		1	"s_1HWalk"			0.1	0.1	M.	"t_1HWalkL_2_1HWalk"		F)
+			aniAlias		("t_1HWalk_2_1HWalkBL"		1	"s_1HWalkBL"			0.1	0.1	M.	"t_1HWalkL_2_1HWalk"		R)
+			aniAlias		("s_1HWalkBL"			1	"s_1HWalkBL"			0.1	0.1	M.	"s_1HWalkL"			R)
+			aniAlias		("t_1HWalkBL_2_1HWalk"		1	"s_1HWalk"			0.1	0.1	M.	"t_1HWalkL_2_1HWalk"		R)
+			aniAlias		("t_1HWalkBR_2_1HWalk"		1	"s_1HWalk"			0.1	0.1	M.	"t_1HWalkL_2_1HWalk"		R)
+			ani			("t_1HRunTurnL"			20	"t_1HRunTurnL"			0.2	0.2	M.	"HumWound_1HTurn.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(11	"Turn")
+				*eventSFXGrnd	(20	"Turn")
+			}
+			ani			("t_1HRunTurnR"			20	"t_1HRunTurnR"			0.2	0.2	M.	"HumWound_1HTurn.ASC"		F	21	42)
+			{
+				*eventSFXGrnd	(31	"Turn")
+				*eventSFXGrnd	(42	"Turn")
+			}
+			aniAlias		("t_1HWalkTurnL"		20	"t_1HWalkTurnL"			0.2	0.2	M.	"t_1HRunTurnL"			F)
+			aniAlias		("t_1HWalkTurnR"		20	"t_1HWalkTurnR"			0.2	0.2	M.	"t_1HRunTurnR"			F)
+			ani			("t_1HRunStrafeR"		1	"t_1HRunStrafeR"		0.1	0.1	M.	"HumWound_1HStrafe.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(12	"Run")
+				*eventSFXGrnd	(20	"Run")
+			}
+			aniAlias		("t_1HRunStrafeL"		1	"t_1HRunStrafeL"		0.1	0.1	M.	"t_1HRunStrafeR"		R)
+			aniAlias		("t_1HWalkStrafeL"		1	"t_1HWalkStrafeL"		0.1	0.1	M.	"t_1HRunStrafeR"		R)
+			aniAlias		("t_1HWalkStrafeR"		1	"t_1HWalkStrafeR"		0.1	0.1	M.	"t_1HRunStrafeR"		F)
+			aniBlend		("t_1HRunR_2_1HRun"			"s_1HRun"			0.2	0.2)
+			aniBlend		("t_1HRun_2_1HWalk"			"s_1HWalk"			0.2	0.2)
+			aniBlend		("t_1HWalk_2_1HRun"			"s_1HRun"			0.2	0.2)
+			aniBlend		("t_1HRunL_2_1HWalkL"			"s_1HWalkL"			0.2	0.2)
+			aniBlend		("t_1HWalkL_2_1HRunL"			"s_1HRunL"			0.2	0.2)
+			ani			("s_2HRun"			1	"s_2HRun"			0.1	0.1	MI	"HumWound_2HAmb.ASC"		F	0	50	FPS:5)
+			ani			("t_2HRun_2_2HRunL"		1	"s_2HRunL"			0.0	0.0	M.	"HumWound_2HRun.ASC"		F	0	14)
+			ani			("s_2HRunL"			1	"s_2HRunL"			0.0	0.1	M.	"HumWound_2HRun.ASC"		F	15	35)
+			{
+				*eventSFXGrnd	(21	"Run")
+				*eventSFXGrnd	(34	"Run")
+			}
+			ani			("t_2HRunL_2_2HRun"		1	"s_2HRun"			0.0	0.0	M.	"HumWound_2HRun.ASC"		F	36	42)
+			ani			("t_2HJumpB"			1	"s_2HRun"			0.0	0.2	M.	"HumWound_2HJumpB.ASC"		F	0	20)
+			{
+				*eventSFXGrnd  	(11 "Run")
+				*eventSFXGrnd  	(19 "Run")
+			}
+			aniAlias		("s_2HWalk"			1	"s_2HWalk"			0.1	0.1	MI	"s_2HRun"			F)
+			ani			("t_2HWalk_2_2HWalkL"		1	"s_2HWalkL"			0.0	0.0	M.	"HumWound_2HWalk.ASC"		F	0	14)
+			ani			("s_2HWalkL"			1	"s_2HWalkL"			0.0	0.1	M.	"HumWound_2HWalk.ASC"		F	15	40)
+			{
+				*eventSFXGrnd	(15	"Run")
+				*eventSFXGrnd	(26	"Run")
+			}
+			ani			("t_2HWalkL_2_2HWalk"		1	"s_2HWalk"			0.0	0.0	M.	"HumWound_2HWalk.ASC"		F	41	53)
+			aniAlias		("t_2HWalkR_2_2HWalk"		1	"s_2HWalk"			0.1	0.1	M.	"t_2HWalkL_2_2HWalk"		F)
+			aniAlias		("t_2HWalk_2_2HWalkBL"		1	"s_2HWalkBL"			0.1	0.1	M.	"t_2HWalkL_2_2HWalk"		R)
+			aniAlias		("s_2HWalkBL"			1	"s_2HWalkBL"			0.1	0.1	M.	"s_2HWalkL"			R)
+			aniAlias		("t_2HWalkBL_2_2HWalk"		1	"s_2HWalk"			0.1	0.1	M.	"t_2HWalkL_2_2HWalk"		R)
+			aniAlias		("t_2HWalkBR_2_2HWalk"		1	"s_2HWalk"			0.1	0.1	M.	"t_2HWalkL_2_2HWalk"		R)
+			ani			("t_2HRunTurnL"			20	"t_2HRunTurnL"			0.2	0.2	M.	"HumWound_2HTurn.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(11	"Turn")
+				*eventSFXGrnd	(20	"Turn")
+			}
+			ani			("t_2HRunTurnR"			20	"t_2HRunTurnR"			0.2	0.2	M.	"HumWound_2HTurn.ASC"		F	21	42)
+			{
+				*eventSFXGrnd	(31	"Turn")
+				*eventSFXGrnd	(42	"Turn")
+			}
+			aniAlias		("t_2HWalkTurnL"		20	"t_2HWalkTurnL"			0.2	0.2	M.	"t_2HRunTurnL"			F)
+			aniAlias		("t_2HWalkTurnR"		20	"t_2HWalkTurnR"			0.2	0.2	M.	"t_2HRunTurnR"			F)
+			ani			("t_2HRunStrafeR"		1	"t_2HRunStrafeR"		0.1	0.1	M.	"HumWound_2HStrafe.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(12	"Run")
+				*eventSFXGrnd	(20	"Run")
+			}
+			aniAlias		("t_2HRunStrafeL"		1	"t_2HRunStrafeL"		0.1	0.1	M.	"t_2HRunStrafeR"		R)
+			aniAlias		("t_2HWalkStrafeL"		1	"t_2HWalkStrafeL"		0.1	0.1	M.	"t_2HRunStrafeR"		R)
+			aniAlias		("t_2HWalkStrafeR"		1	"t_2HWalkStrafeR"		0.1	0.1	M.	"t_2HRunStrafeR"		F)
+			aniBlend		("t_2HRunR_2_2HRun"			"s_2HRun"			0.2	0.2)
+			aniBlend		("t_2HRun_2_2HWalk"			"s_2HWalk"			0.2	0.2)
+			aniBlend		("t_2HWalk_2_2HRun"			"s_2HRun"			0.2	0.2)
+			aniBlend		("t_2HRunL_2_2HWalkL"			"s_2HWalkL"			0.2	0.2)
+			aniBlend		("t_2HWalkL_2_2HRunL"			"s_2HRunL"			0.2	0.2)
+			ani			("s_MagRun"			1	"s_MagRun"			0.1	0.1	MI	"HumWound_MagAmb.ASC"		F	0	50	FPS:5)
+			ani			("t_MagRun_2_MagRunL"		1	"s_MagRunL"			0.0	0.0	M.	"HumWound_MagRun.ASC"		F	0	14)
+			ani			("s_MagRunL"			1	"s_MagRunL"			0.0	0.1	M.	"HumWound_MagRun.ASC"		F	15	35)
+			{
+				*eventSFXGrnd	(21	"Run")
+				*eventSFXGrnd	(34	"Run")
+			}
+			ani			("t_MagRunL_2_MagRun"		1	"s_MagRun"			0.0	0.0	M.	"HumWound_MagRun.ASC"		F	36	42)
+			ani			("t_MagJumpB"			1	"s_MagRun"			0.0	0.2	M.	"HumWound_MagJumpB.ASC"		F	0	20)
+			{
+				*eventSFXGrnd  	(11 "Run")
+				*eventSFXGrnd  	(19 "Run")
+			}
+			aniAlias		("s_MagWalk"			1	"s_MagWalk"			0.1	0.1	MI	"s_MagRun"			F)
+			ani			("t_MagWalk_2_MagWalkL"		1	"s_MagWalkL"			0.0	0.0	M.	"HumWound_MagWalk.ASC"		F	0	14)
+			ani			("s_MagWalkL"			1	"s_MagWalkL"			0.0	0.1	M.	"HumWound_MagWalk.ASC"		F	15	40)
+			{
+				*eventSFXGrnd	(15	"Run")
+				*eventSFXGrnd	(26	"Run")
+			}
+			ani			("t_MagWalkL_2_MagWalk"		1	"s_MagWalk"			0.0	0.0	M.	"HumWound_MagWalk.ASC"		F	41	53)
+			aniAlias		("t_MagWalkR_2_MagWalk"		1	"s_MagWalk"			0.1	0.1	M.	"t_MagWalkL_2_MagWalk"		F)
+			aniAlias		("t_MagWalk_2_MagWalkBL"	1	"s_MagWalkBL"			0.1	0.1	M.	"t_MagWalkL_2_MagWalk"		R)
+			aniAlias		("s_MagWalkBL"			1	"s_MagWalkBL"			0.1	0.1	M.	"s_MagWalkL"			R)
+			aniAlias		("t_MagWalkBL_2_MagWalk"	1	"s_MagWalk"			0.1	0.1	M.	"t_MagWalkL_2_MagWalk"		R)
+			aniAlias		("t_MagWalkBR_2_MagWalk"	1	"s_MagWalk"			0.1	0.1	M.	"t_MagWalkL_2_MagWalk"		R)
+			ani			("t_MagRunTurnL"		20	"t_MagRunTurnL"			0.2	0.2	M.	"HumWound_MagTurn.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(11	"Turn")
+				*eventSFXGrnd	(20	"Turn")
+			}
+			ani			("t_MagRunTurnR"		20	"t_MagRunTurnR"			0.2	0.2	M.	"HumWound_MagTurn.ASC"		F	21	42)
+			{
+				*eventSFXGrnd	(31	"Turn")
+				*eventSFXGrnd	(42	"Turn")
+			}
+			aniAlias		("t_MagWalkTurnL"		20	"t_MagWalkTurnL"		0.2	0.2	M.	"t_MagRunTurnL"			F)
+			aniAlias		("t_MagWalkTurnR"		20	"t_MagWalkTurnR"		0.2	0.2	M.	"t_MagRunTurnR"			F)
+			ani			("t_MagRunStrafeR"		1	"t_MagRunStrafeR"		0.1	0.1	M.	"HumWound_MagStrafe.ASC"	F	0	20)
+			{
+				*eventSFXGrnd	(12	"Run")
+				*eventSFXGrnd	(20	"Run")
+			}
+			aniAlias		("t_MagRunStrafeL"		1	"t_MagRunStrafeL"		0.1	0.1	M.	"t_MagRunStrafeR"		R)
+			aniAlias		("t_MagWalkStrafeL"		1	"t_MagWalkStrafeL"		0.1	0.1	M.	"t_MagRunStrafeR"		R)
+			aniAlias		("t_MagWalkStrafeR"		1	"t_MagWalkStrafeR"		0.1	0.1	M.	"t_MagRunStrafeR"		F)
+			aniBlend		("t_MagRunR_2_MagRun"			"s_MagRun"			0.2	0.2)
+			aniBlend		("t_MagRun_2_MagWalk"			"s_MagWalk"			0.2	0.2)
+			aniBlend		("t_MagWalk_2_MagRun"			"s_MagRun"			0.2	0.2)
+			aniBlend		("t_MagRunL_2_MagWalkL"			"s_MagWalkL"			0.2	0.2)
+			aniBlend		("t_MagWalkL_2_MagRunL"			"s_MagRunL"			0.2	0.2)
+			ani			("s_BowRun"			1	"s_BowRun"			0.1	0.1	MI	"HumWound_BowAmb.ASC"		F	0	50	FPS:5)
+			ani			("t_BowRun_2_BowRunL"		1	"s_BowRunL"			0.0	0.0	M.	"HumWound_BowRun.ASC"		F	0	14)
+			ani			("s_BowRunL"			1	"s_BowRunL"			0.0	0.1	M.	"HumWound_BowRun.ASC"		F	15	35)
+			{
+				*eventSFXGrnd	(21	"Run")
+				*eventSFXGrnd	(34	"Run")
+			}
+			ani			("t_BowRunL_2_BowRun"		1	"s_BowRun"			0.0	0.0	M.	"HumWound_BowRun.ASC"		F	36	42)
+			ani			("t_BowJumpB"			1	"s_BowRun"			0.0	0.2	M.	"HumWound_BowJumpB.ASC"		F	0	20)
+			{
+				*eventSFXGrnd  	(11 "Run")
+				*eventSFXGrnd  	(19 "Run")
+			}
+			aniAlias		("s_BowWalk"			1	"s_BowWalk"			0.1	0.1	MI	"s_BowRun"			F)
+			ani			("t_BowWalk_2_BowWalkL"		1	"s_BowWalkL"			0.0	0.0	M.	"HumWound_BowWalk.ASC"		F	0	14)
+			ani			("s_BowWalkL"			1	"s_BowWalkL"			0.0	0.1	M.	"HumWound_BowWalk.ASC"		F	15	40)
+			{
+				*eventSFXGrnd	(15	"Run")
+				*eventSFXGrnd	(26	"Run")
+			}
+			ani			("t_BowWalkL_2_BowWalk"		1	"s_BowWalk"			0.0	0.0	M.	"HumWound_BowWalk.ASC"		F	41	53)
+			aniAlias		("t_BowWalkR_2_BowWalk"		1	"s_BowWalk"			0.1	0.1	M.	"t_BowWalkL_2_BowWalk"		F)
+			aniAlias		("t_BowWalk_2_BowWalkBL"	1	"s_BowWalkBL"			0.1	0.1	M.	"t_BowWalkL_2_BowWalk"		R)
+			aniAlias		("s_BowWalkBL"			1	"s_BowWalkBL"			0.1	0.1	M.	"s_BowWalkL"			R)
+			aniAlias		("t_BowWalkBL_2_BowWalk"	1	"s_BowWalk"			0.1	0.1	M.	"t_BowWalkL_2_BowWalk"		R)
+			aniAlias		("t_BowWalkBR_2_BowWalk"	1	"s_BowWalk"			0.1	0.1	M.	"t_BowWalkL_2_BowWalk"		R)
+			ani			("t_BowRunTurnL"		20	"t_BowRunTurnL"			0.2	0.2	M.	"HumWound_BowTurn.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(11	"Turn")
+				*eventSFXGrnd	(20	"Turn")
+			}
+			ani			("t_BowRunTurnR"		20	"t_BowRunTurnR"			0.2	0.2	M.	"HumWound_BowTurn.ASC"		F	21	42)
+			{
+				*eventSFXGrnd	(31	"Turn")
+				*eventSFXGrnd	(42	"Turn")
+			}
+			aniAlias		("t_BowWalkTurnL"		20	"t_BowWalkTurnL"		0.2	0.2	M.	"t_BowRunTurnL"			F)
+			aniAlias		("t_BowWalkTurnR"		20	"t_BowWalkTurnR"		0.2	0.2	M.	"t_BowRunTurnR"			F)
+			ani			("t_BowRunStrafeR"		1	"t_BowRunStrafeR"		0.1	0.1	M.	"HumWound_BowStrafe.ASC"	F	0	20)
+			{
+				*eventSFXGrnd	(12	"Run")
+				*eventSFXGrnd	(20	"Run")
+			}
+			aniAlias		("t_BowRunStrafeL"		1	"t_BowRunStrafeL"		0.1	0.1	M.	"t_BowRunStrafeR"		R)
+			aniAlias		("t_BowWalkStrafeL"		1	"t_BowWalkStrafeL"		0.1	0.1	M.	"t_BowRunStrafeR"		R)
+			aniAlias		("t_BowWalkStrafeR"		1	"t_BowWalkStrafeR"		0.1	0.1	M.	"t_BowRunStrafeR"		F)
+			aniBlend		("t_BowRunR_2_BowRun"			"s_BowRun"			0.2	0.2)
+			aniBlend		("t_BowRun_2_BowWalk"			"s_BowWalk"			0.2	0.2)
+			aniBlend		("t_BowWalk_2_BowRun"			"s_BowRun"			0.2	0.2)
+			aniBlend		("t_BowRunL_2_BowWalkL"			"s_BowWalkL"			0.2	0.2)
+			aniBlend		("t_BowWalkL_2_BowRunL"			"s_BowRunL"			0.2	0.2)
+			ani			("s_CBowRun"			1	"s_CBowRun"			0.1	0.1	MI	"HumWound_CBowAmb.ASC"		F	0	50	FPS:5)
+			ani			("t_CBowRun_2_CBowRunL"		1	"s_CBowRunL"			0.0	0.0	M.	"HumWound_CBowRun.ASC"		F	0	14)
+			ani			("s_CBowRunL"			1	"s_CBowRunL"			0.0	0.1	M.	"HumWound_CBowRun.ASC"		F	15	35)
+			{
+				*eventSFXGrnd	(21	"Run")
+				*eventSFXGrnd	(34	"Run")
+			}
+			ani			("t_CBowRunL_2_CBowRun"		1	"s_CBowRun"			0.0	0.0	M.	"HumWound_CBowRun.ASC"		F	36	42)
+			ani			("t_CBowJumpB"			1	"s_CBowRun"			0.0	0.2	M.	"HumWound_CBowJumpB.ASC"	F	0	20)
+			{
+				*eventSFXGrnd  	(11 "Run")
+				*eventSFXGrnd  	(19 "Run")
+			}
+			aniAlias		("s_CBowWalk"			1	"s_CBowWalk"			0.1	0.1	MI	"s_CBowRun"			F)
+			ani			("t_CBowWalk_2_CBowWalkL"	1	"s_CBowWalkL"			0.0	0.0	M.	"HumWound_CBowWalk.ASC"		F	0	14)
+			ani			("s_CBowWalkL"			1	"s_CBowWalkL"			0.0	0.1	M.	"HumWound_CBowWalk.ASC"		F	15	40)
+			{
+				*eventSFXGrnd	(15	"Run")
+				*eventSFXGrnd	(26	"Run")
+			}
+			ani			("t_CBowWalkL_2_CBowWalk"	1	"s_CBowWalk"			0.0	0.0	M.	"HumWound_CBowWalk.ASC"		F	41	53)
+			aniAlias		("t_CBowWalkR_2_CBowWalk"	1	"s_CBowWalk"			0.1	0.1	M.	"t_CBowWalkL_2_CBowWalk"	F)
+			aniAlias		("t_CBowWalk_2_CBowWalkBL"	1	"s_CBowWalkBL"			0.1	0.1	M.	"t_CBowWalkL_2_CBowWalk"	R)
+			aniAlias		("s_CBowWalkBL"			1	"s_CBowWalkBL"			0.1	0.1	M.	"s_CBowWalkL"			R)
+			aniAlias		("t_CBowWalkBL_2_CBowWalk"	1	"s_CBowWalk"			0.1	0.1	M.	"t_CBowWalkL_2_CBowWalk"	R)
+			aniAlias		("t_CBowWalkBR_2_CBowWalk"	1	"s_CBowWalk"			0.1	0.1	M.	"t_CBowWalkL_2_CBowWalk"	R)
+			ani			("t_CBowRunTurnL"		20	"t_CBowRunTurnL"		0.2	0.2	M.	"HumWound_CBowTurn.ASC"		F	0	20)
+			{
+				*eventSFXGrnd	(11	"Turn")
+				*eventSFXGrnd	(20	"Turn")
+			}
+			ani			("t_CBowRunTurnR"		20	"t_CBowRunTurnR"		0.2	0.2	M.	"HumWound_CBowTurn.ASC"		F	21	42)
+			{
+				*eventSFXGrnd	(31	"Turn")
+				*eventSFXGrnd	(42	"Turn")
+			}
+			aniAlias		("t_CBowWalkTurnL"		20	"t_CBowWalkTurnL"		0.2	0.2	M.	"t_CBowRunTurnL"		F)
+			aniAlias		("t_CBowWalkTurnR"		20	"t_CBowWalkTurnR"		0.2	0.2	M.	"t_CBowRunTurnR"		F)
+			ani			("t_CBowRunStrafeR"		1	"t_CBowRunStrafeR"		0.1	0.1	M.	"HumWound_CBowStrafe.ASC"	F	0	20)
+			{
+				*eventSFXGrnd	(12	"Run")
+				*eventSFXGrnd	(20	"Run")
+			}
+			aniAlias		("t_CBowRunStrafeL"		1	"t_CBowRunStrafeL"		0.1	0.1	M.	"t_CBowRunStrafeR"		R)
+			aniAlias		("t_CBowWalkStrafeL"		1	"t_CBowWalkStrafeL"		0.1	0.1	M.	"t_CBowRunStrafeR"		R)
+			aniAlias		("t_CBowWalkStrafeR"		1	"t_CBowWalkStrafeR"		0.1	0.1	M.	"t_CBowRunStrafeR"		F)
+			aniBlend		("t_CBowRunR_2_CBowRun"			"s_CBowRun"			0.2	0.2)
+			aniBlend		("t_CBowRun_2_CBowWalk"			"s_CBowWalk"			0.2	0.2)
+			aniBlend		("t_CBowWalk_2_CBowRun"			"s_CBowRun"			0.2	0.2)
+			aniBlend		("t_CBowRunL_2_CBowWalkL"		"s_CBowWalkL"			0.2	0.2)
+			aniBlend		("t_CBowWalkL_2_CBowRunL"		"s_CBowRunL"			0.2	0.2)
+////////
+//Fist//––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+////////
+			ani			("t_Run_2_Fist"			1	"s_Fist"			0.0	0.0 	M.	"HumWound_FistDraw.ASC"		F	0	7)
+			ani			("s_Fist"			1	"s_Fist"			0.0	0.0	M.	"HumWound_FistDraw.ASC"		F  	8	8)
+			ani			("t_Fist_2_FistRun"		1	"s_FistRun"			0.0	0.0	M.	"HumWound_FistDraw.ASC"		F  	9	15)
+			{
+				*eventTag	(9 "DEF_FIGHTMODE"	"FIST")
+			}
+			ani			("t_FistRun_2_Fist"		1	"s_Fist"			0.0	0.0	M.	"HumWound_FistDraw.ASC"		R	9	15)
+			{
+				*eventTag	(9 "DEF_FIGHTMODE"	"")
+			}
+			aniAlias		("t_Fist_2_Run"			1	""				0.0	0.0	M.	"t_Run_2_Fist"			R)
+			ani			("t_Move_2_FistMove"		2	""				0.2	0.2	M.	"HumWound_FistDrawMove.ASC"	F	0	15)
+			{
+				*eventTag	(8 "DEF_FIGHTMODE"	"FIST")
+			}
+			ani			("t_FistMove_2_Move"		2	""				0.2	0.2	M.	"HumWound_FistDrawMove.ASC"	R	0	15)
+			{
+				*eventTag	(8 "DEF_FIGHTMODE"	"")
+			}
+			ani			("s_FistAttack"			1	"s_FistAttack"			0.0	0.2	M.	"HumWound_FistAttack.ASC"	F	0	76)
+			{
+				*eventTag	(0	 "DEF_HIT_LIMB"		"BIP01 R HAND")
+				*eventTag	(0 	 "DEF_OPT_FRAME"	"10 34 66")
+				*eventTag	(0 	 "DEF_HIT_END"		"24 51 75")
+				*eventTag	(0 	 "DEF_WINDOW"		"15 30 39 57")
+				*eventSFX	(9	"WHOOSH"	EMPTY_SLOT	)
+				*eventSFX	(34	"BACK"	EMPTY_SLOT	)
+			}
+			ani			("t_FistAttackMove"		2	""				0.2	0.2	M.	"HumWound_FistMoveAttack.ASC"	F	0	23)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"BIP01 R FOOT")
+				*eventTag	(0 "DEF_OPT_FRAME"	"13")
+				*eventSFX	(10	"WHOOSH"	EMPTY_SLOT	)
+			}
+			ani			("t_FistParade_0"		1	""				0.0	0.0	M.	"HumWound_FistDefend.ASC"	F	0	35)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"4 29")
+			}
+			ani			("t_FistParadeJumpB"		1	""				0.0	0.0	M.	"HumWound_FistJumpB.ASC"	F	0	20)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"0 18")
+			}
+//////
+//1H//––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+//////
+			ani			("t_Run_2_1h"			1	"s_1h"				0.0	0.0	M.	"HumWound_1HDraw.asc"		F	0	4)
+			ani			("s_1h"				1	"s_1h"				0.0	0.0	M.	"HumWound_1HDraw.asc"		F	5	5)
+			ani			("t_1h_2_1hRun"			1	"s_1hRun"			0.0	0.0	M.	"HumWound_1HDraw.asc"		F	6	15)
+			{
+				*eventTag	(4 "DEF_FIGHTMODE"	"1H")
+				*eventTag	(4	"DEF_DRAWSOUND")
+			}
+			ani			("t_1hRun_2_1h"			1	"s_1h"				0.0	0.0	M.	"HumWound_1HDraw.asc"		R 	6	15)
+			{
+				*eventTag	(4	"DEF_UNDRAWSOUND")
+				*eventTag	(4	"DEF_FIGHTMODE"	"")
+			}
+			aniAlias		("t_1h_2_Run"			1	""				0.0	0.1	M.	"t_Run_2_1h"			R)
+			ani			("t_Move_2_1hMove"		2	""				0.2	0.2	M.	"HumWound_1HDrawMove.asc"	F	0	15)
+			{
+				*eventTag	(6 "DEF_FIGHTMODE"	"1H")
+				*eventTag	(6	"DEF_DRAWSOUND")
+			}
+			ani			("t_1hMove_2_Move"		2	""				0.2	0.2	M.	"HumWound_1HDrawMove.asc"	R	0	15)
+			{
+				*eventTag	(6	"DEF_UNDRAWSOUND")
+				*eventTag	(6 "DEF_FIGHTMODE"	"")
+			}
+			ani			("s_1hAttack"			1	"s_1hAttack"			0.0	0.1	M.	"HumWound_1HAttackCombo.asc"	F	0	72)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"7 36 61")
+				*eventTag	(0 "DEF_HIT_END"	"21 52 71")
+				*eventTag	(0 "DEF_WINDOW"		"9 24 39 55") 
+				*eventSFX	(6	"WHOOSH"	EMPTY_SLOT	)
+			}
+			ani			("t_1hParade_0"			1	""				0.1	0.0	M.	"HumWound_1HDefend.asc"		F	0	15)
+			{
+				*eventTag	(1 "DEF_WINDOW"		"4 12")
+				*eventSFX	(2	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_1hParade_0_A2"		1	""				0.1	0.0	M.	"HumWound_1HDefend.asc"		F	15	30)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"4 12")
+				*eventSFX	(18	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_1hParade_0_A3"		1	""				0.1	0.0	M.	"HumWound_1HDefend.asc"		F	30	45)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"4 12")
+				*eventSFX	(33	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_1hParadeJumpB"		1	""				0.0	0.0	M.	"HumWound_1HJumpB.asc"		F	0	20)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"0 18")
+				*eventSFX	(2	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_1hAttackL"			1	""				0.0	0.2	M.	"HumWound_1HAttackRL.ASC"	F	20	41)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"5")
+				*eventTag	(0 "DEF_HIT_END"	"20")
+				*eventTag	(0 "DEF_WINDOW"		"8 18")
+				*eventSFX	(25	"Whoosh"	EMPTY_SLOT	)
+			}
+			ani			("t_1hAttackR"			1	""				0.0	0.1	M.	"HumWound_1HAttackRL.ASC"	F	0	20)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"5")
+				*eventTag	(0 "DEF_HIT_END"	"19")
+				*eventTag	(0 "DEF_WINDOW"		"8 18")
+				*eventSFX	(5	"Whoosh"	EMPTY_SLOT	)
+			}
+			ani			("t_1hAttackMove"		2	""				0.1	0.2	M.	"HumWound_1HAttackMove.ASC"	F	0	23	FPS:35)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"14")
+				*eventSFX	(12	"Whoosh"	EMPTY_SLOT	)
+			}
+//////
+//2H//––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+//////
+			ani			("t_Run_2_2H"			1	"s_2H"				0.0	0.0	M.	"HumWound_2HDraw.asc"		F	0	4)
+			ani			("s_2H"				1	"s_2H"				0.0	0.0	M.	"HumWound_2HDraw.asc"		F	5	5)
+			ani			("t_2H_2_2HRun"			1	"s_2HRun"			0.0	0.0	M.	"HumWound_2HDraw.asc"		F	6	15)
+			{
+				*eventTag	(4 "DEF_FIGHTMODE"	"2H")
+				*eventTag	(4	"DEF_DRAWSOUND")
+			}
+			ani			("t_2HRun_2_2H"			1	"s_2H"				0.0	0.0	M.	"HumWound_2HDraw.asc"		R 	6	15)
+			{
+				*eventTag	(4	"DEF_UNDRAWSOUND")
+				*eventTag	(4	"DEF_FIGHTMODE"	"")
+			}
+			aniAlias		("t_2H_2_Run"			1	""				0.0	0.1	M.	"t_Run_2_2H"			R)
+			ani			("t_Move_2_2HMove"		2	""				0.2	0.2	M.	"HumWound_2HDrawMove.asc"	F	0	15)
+			{
+				*eventTag	(6 "DEF_FIGHTMODE"	"2H")
+				*eventTag	(6	"DEF_DRAWSOUND")
+			}
+			ani			("t_2HMove_2_Move"		2	""				0.2	0.2	M.	"HumWound_2HDrawMove.asc"	R	0	15)
+			{
+				*eventTag	(6	"DEF_UNDRAWSOUND")
+				*eventTag	(6 "DEF_FIGHTMODE"	"")
+			}
+			ani			("s_2HAttack"			1	"s_2HAttack"			0.0	0.1	M.	"HumWound_2HAttackCombo.asc"	F	0	98)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"8 47 84")
+				*eventTag	(0 "DEF_HIT_END"	"31 68 97")
+				*eventTag	(0 "DEF_WINDOW"		"12 34 50 71") 
+				*eventSFX	(7	"WHOOSH"	EMPTY_SLOT	)
+			}
+			ani			("t_2HParade_0"			1	""				0.1	0.0	M.	"HumWound_2HDefend.asc"		F	0	17)
+			{
+				*eventTag	(1 "DEF_WINDOW"		"3 14")
+				*eventSFX	(2	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_2HParade_0_A2"		1	""				0.1	0.0	M.	"HumWound_2HDefend.asc"		F	17	35)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"4 14")
+				*eventSFX	(18	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_2HParade_0_A3"		1	""				0.1	0.0	M.	"HumWound_2HDefend.asc"		F	35	52)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"4 12")
+				*eventSFX	(33	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_2HParadeJumpB"		1	""				0.0	0.0	M.	"HumWound_2HJumpB.asc"		F	0	20)
+			{
+				*eventTag	(0 "DEF_WINDOW"		"0 18")
+				*eventSFX	(2	"D_PARADE"	EMPTY_SLOT	)
+			}
+			ani			("t_2HAttackL"			1	""				0.0	0.2	M.	"HumWound_2HAttackLR.ASC"	F	0	22)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"7")
+				*eventTag	(0 "DEF_HIT_END"	"21")
+				*eventTag	(0 "DEF_WINDOW"		"13 19")
+				*eventSFX	(6	"Whoosh"	EMPTY_SLOT	)
+			}
+			ani			("t_2HAttackR"			1	""				0.0	0.1	M.	"HumWound_2HAttackLR.ASC"	F	23	45)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"8")
+				*eventTag	(0 "DEF_HIT_END"	"22")
+				*eventTag	(0 "DEF_WINDOW"		"14 23")
+				*eventSFX	(29	"Whoosh"	EMPTY_SLOT	)
+			}
+			ani			("t_2HAttackMove"		2	""				0.1	0.2	M.	"HumWound_2HAttackMove.ASC"	F	0	27	FPS:35)
+			{
+				*eventTag	(0 "DEF_HIT_LIMB"	"ZS_RIGHTHAND")
+				*eventTag	(0 "DEF_OPT_FRAME"	"11")
+				*eventSFX	(10	"Whoosh"	EMPTY_SLOT	)
+			}
+////////////
+//CrossBow//––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+////////////
+			ani			("t_Run_2_CBow"			1	"s_CBow"			0.0	0.0	M.	"HumWound_CBowDraw.asc"		F	0	4)
+			ani			("s_CBow"			1	"s_CBow"			0.0	0.0	M.	"HumWound_CBowDraw.asc"		F	5	5)
+			ani			("t_CBow_2_CBowRun"		1	"s_CBowRun"			0.0	0.0	M.	"HumWound_CBowDraw.asc"		F  	6	39)
+			{
+				*eventTag	(7 "DEF_FIGHTMODE"	"CBOW")
+				*eventMMStartAni (6	"S_SHOOT"	"ZS_RIGHTHAND")
+				*eventSFX	(7	"Drawsound_Bow")
+				*eventTag	(6	"DEF_PLACE_MUNITION"	"ZS_LEFTHAND")
+			}
+			ani			("t_CBowRun_2_CBow"		1	"s_CBow"			0.0	0.0	M.	"HumWound_CBowDraw.asc"		R  	6	39)
+			{
+				*eventTag	(7 "DEF_FIGHTMODE"	"")
+				*eventSFX	(7	"Drawsound_Bow")
+				*eventTag	(6	"DEF_REMOVE_MUNITION")
+			}
+			aniAlias		("t_CBow_2_Run"			1	""				0.0	0.1	M.	"t_Run_2_CBow"			R)
+			ani			("t_Move_2_CBowMove"		2	""				0.2	0.2	M.	"HumWound_CBowDrawMove.asc"	F	0	39)
+			{
+				*eventTag	(7 "DEF_FIGHTMODE"	"CBOW")
+				*eventMMStartAni (6	"S_SHOOT"	"ZS_RIGHTHAND")
+				*eventSFX	(7	"Drawsound_Bow")
+				*eventTag	(6	"DEF_PLACE_MUNITION"	"ZS_LEFTHAND")
+			}
+			ani			("t_CBowMove_2_Move"		2	""				0.2	0.2	M.	"HumWound_CBowDrawMove.asc"	R	0	39)
+			{
+				*eventTag	(7 "DEF_FIGHTMODE"	"")
+				*eventSFX	(7	"Drawsound_Bow")
+				*eventTag	(6	"DEF_REMOVE_MUNITION")
+			}
+			ani			("t_CBowRun_2_CBowAim"		1	"s_CBowAim"			0.0	0.0	M.	"HumWound_CBowAim.asc"		F	0	4)
+			aniAlias		("t_CBowAim_2_CBowRun"		1	""				0.0	0.0	M.	"t_CBowRun_2_CBowAim"		R)
+			aniAlias		("t_CBowWalk_2_CBowAim"		1	"s_CBowAim"			0.0	0.0	M.	"t_CBowRun_2_CBowAim"		F)
+			aniAlias		("t_CBowAim_2_CBowWalk"		1	""				0.0	0.0	M.	"t_CBowRun_2_CBowAim"		R)
+			aniAlias		("t_CBowAim_2_Stand"		1	""				0.0	0.0	M.	"t_CBowRun_2_CBowAim"		R)
+			aniBlend		("t_CBowAim_2_CBowShoot"		"s_CbowShoot")
+			ani			("s_CBowShoot"			1	"s_CBowShoot"			0.0	0.0	M.	"HumWound_CBowAim.asc"		F	5	5)
+			{
+				*eventMMStartAni	(5	"S_SHOOT"	"ZS_RIGHTHAND")
+				*eventSFX		(5	"CrossbowShoot"  )
+			}
+			ani			("t_CBowReload"			1	"s_CBowAim"			0.0	0.0	M.	"HumWound_CBowAim.asc"		F	6	38)
+			{
+				*eventSFX	(14	"BowReload")
+				*eventTag	(14 "DEF_PLACE_MUNITION" "ZS_LEFTHAND")
+				*eventMMStartAni (7	"S_RELAX"	"ZS_RIGHTHAND")
+				*eventMMStartAni (27	"S_READY"	"ZS_RIGHTHAND")
+			}
+			ani			("c_Cbow_1"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	0	0)
+			ani			("c_Cbow_2"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	1	1)
+			ani			("c_Cbow_3"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	2	2)
+			ani			("c_Cbow_4"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	3	3)
+			ani			("c_Cbow_5"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	4	4)
+			ani			("c_Cbow_6"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	5	5)
+			ani			("c_Cbow_7"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	6	6)
+			ani			("c_Cbow_8"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	7	7)
+			ani			("c_Cbow_9"			4	""				0.0	0.0	..	"HumWound_CBowAutoAim.asc"	F	8	8)
+			aniComb			("s_CBowAim"			1	"s_CBowAim"			0.3	0.3	M.	"c_Cbow_"			9)
+///////
+//Bow//–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+///////
+			ani			("t_Run_2_Bow"			1	"s_Bow"				0.0	0.0	M.	"HumWound_BowDraw.asc"		F	0	5)
+			ani			("s_Bow"			1	"s_Bow"				0.0	0.0	M.	"HumWound_BowDraw.asc"		F	6	6)
+			ani			("t_Bow_2_BowRun"		1	"s_BowRun"			0.0	0.0	M.	"HumWound_BowDraw.asc"		F	7	22)
+			{
+				*eventTag	(12	"DEF_FIGHTMODE"  "BOW")
+				*eventSFX	(12	"Drawsound_Bow")
+				*eventTag	(11	"DEF_PLACE_MUNITION"	"ZS_RIGHTHAND")
+			}
+			ani			("t_BowRun_2_Bow"		1	"s_Bow"				0.0	0.0	M.	"HumWound_BowDraw.asc"		R	7	22)
+			{
+				*eventTag	(12	"DEF_FIGHTMODE"  "")
+				*eventSFX	(12	"Drawsound_Bow")
+				*eventTag	(22	"DEF_REMOVE_MUNITION")
+			}
+			aniAlias		("t_Bow_2_Run"			1	""				0.0	0.1	M.	"t_Run_2_Bow"			R)
+			ani			("t_Move_2_BowMove"		2	""				0.2	0.2	M.	"HumWound_BowDrawMove.asc"	F	0	22)
+			{
+				*eventTag	(12	"DEF_FIGHTMODE"  "BOW")
+				*eventSFX	(12	"Drawsound_Bow")
+				*eventTag	(11	"DEF_PLACE_MUNITION"	"ZS_RIGHTHAND")
+			}
+			ani			("t_BowMove_2_Move"		2	""				0.2	0.2	M.	"HumWound_BowDrawMove.asc"	R	0	22)
+			{
+				*eventTag	(12	"DEF_FIGHTMODE"  "")
+				*eventSFX	(12	"Drawsound_Bow")
+				*eventTag	(22	"DEF_REMOVE_MUNITION")
+			}
+			ani			("t_BowRun_2_BowAim"		1	"s_BowAim"			0.0	0.0	M.	"HumWound_BowAim.asc"		F	1	11)
+			{
+				*eventMMStartAni (1		"S_SHOOT"	"ZS_LEFTHAND")
+				*eventMMStartAni (10	"S_READY"	"ZS_LEFTHAND")
+			}
+			aniAlias		("t_BowWalk_2_BowAim"		1	"s_BowAim"			0.0	0.0	M.	"t_BowRun_2_BowAim"		F)
+			ani			("c_bow_1"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	0	0)
+			ani			("c_bow_2"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	1	1)
+			ani			("c_bow_3"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	2	2)
+			ani			("c_bow_4"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	3	3)
+			ani			("c_bow_5"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	4	4)
+			ani			("c_bow_6"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	5	5)
+			ani			("c_bow_7"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	6	6)
+			ani			("c_bow_8"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	7	7)
+			ani			("c_bow_9"			4	""				0.0	0.0	..	"HumWound_BowAutoAim.asc"	F	8	8)
+			aniComb			("s_BowAim"			1	"s_BowAim"			0.0	0.0	M.	"c_bow_"	9)
+			aniBlend		("t_BowAim_2_BowShoot"			"s_BowShoot")
+			ani			("s_BowShoot"			1	"s_BowShoot"			0.0	0.0	M.	"HumWound_BowAim.asc"		F	12	12)
+			{
+				*eventSFX	(12	"BowShoot")
+			}
+			ani			("t_BowReload"			1	"s_BowAim"			0.0	0.0	M.	"HumWound_BowAim.asc"		F	13	35)
+			{
+				*eventMMStartAni (13	"S_RELAX"	"ZS_LEFTHAND")
+				*eventSFX	(18	"BowReload")
+				*eventTag	(18	"DEF_PLACE_MUNITION" "ZS_RIGHTHAND")
+				*eventMMStartAni (40	"S_READY"	"ZS_LEFTHAND")
+			}
+			ani			("t_BowAim_2_BowRun"		1	""				0.0	0.0	M.	"HumWound_BowAim.asc"		F	1	11)
+			{
+				*eventMMStartAni (11	"S_NORMAL"	"ZS_LEFTHAND")
+			}
+			aniAlias		("t_BowAim_2_BowWalk"		1	""				0.0	0.0	M.	"t_BowAim_2_BowRun"		R)
+			aniAlias		("t_BowAim_2_Stand"		1	""				0.0	0.0	M.	"t_BowAim_2_BowRun"		R)
+/////////
+//Magie//–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+/////////
+			ani			("t_Run_2_Mag"			1	"s_Mag"				0.0	0.0	M.	"HumWound_MagDraw.asc"		F	0	 4)
+			ani			("s_Mag"			1	"s_Mag"				0.0	0.0	M.	"HumWound_MagDraw.asc"		F	5	5)
+			ani			("t_Mag_2_MagRun"		1	"s_MagRun"			0.0	0.0	M.	"HumWound_MagDraw.asc"		F	6	15)
+			{
+				*eventTag	(8 "DEF_FIGHTMODE"	"MAG")
+			}
+			ani			("t_MagRun_2_Mag"		1	"s_Mag"				0.0	0.0	M.	"HumWound_MagDraw.asc"		R	6	15)
+			{
+				*eventTag	(8 "DEF_FIGHTMODE"	"")
+			}
+			aniAlias		("t_Mag_2_Run"			1	""				0.0	0.0	M.	"t_Run_2_Mag"			R)
+			ani			("t_Move_2_MagMove"		2	""				0.2	0.2	M.	"HumWound_MagDrawMove.asc"	F	0	15)
+			{
+				*eventTag	(14 "DEF_FIGHTMODE"	"MAG")
+			}
+			ani			("t_MagMove_2_Move"		2	""				0.2	0.2	M.	"HumWound_MagDrawMove.asc"	R	0	15)
+			{
+				*eventTag	(14 "DEF_FIGHTMODE"	"")
+			}
+			ani			("t_CastFail"			1	""				0.1	0.1	M.	"HumWound_MagLose.asc"		F	0	23)
+			ani			("t_MagRun_2_FiBCast"		1	"s_FiBCast"			0.1	0.0	M.	"HumWound_MagFireball.asc"	F	0	4)
+			ani			("s_FiBCast"			1	"s_FiBCast"			0.0	0.0	M.	"HumWound_MagFireball.asc"	F	5	55	FPS:10)
+			aniBlend		("t_FibCast_2_Stand"			""				0.1	0.2)
+			ani			("t_FiBCast_2_FiBShoot"		1	"s_FiBShoot"			0.0	0.0	M.	"HumWound_MagFireball.asc"	F	60	68)
+			ani			("s_FiBShoot"			1	"s_FiBShoot"			0.0	0.0	M.	"HumWound_MagFireball.asc"	F	69	69)
+			ani			("t_FiBShoot_2_Stand"		1	""				0.0	0.1	M.	"HumWound_MagFireball.asc"	F	70	80	FPS:10)
+			ani			("t_MagRun_2_HeaShoot"		1	"s_HeaShoot"			0.1	0.0	M.	"HumWound_MagHeal.asc"		F	0	47	FPS:5)
+			ani			("s_HeaShoot"			1	"s_HeaShoot"			0.0	0.1	M.	"HumWound_MagHeal.asc"		F	48	48)
+			ani			("t_HeaShoot_2_Stand"		1	""				0.0	0.1	M.	"HumWound_MagHeal.asc"		F	49	75	FPS:10)
+			ani			("t_MagRun_2_FeaShoot"		1	"s_FeaShoot"			0.1	0.0	M.	"HumWound_MagSum.asc"		F	0	71)
+			ani			("s_FeaShoot"			1	"s_FeaShoot"			0.0	0.0	M.	"HumWound_MagSum.asc"		F	72	72)
+			ani			("t_FeaShoot_2_Stand"		1	""				0.1	0.1	M.	"HumWound_MagSum.asc"		F	73	93)
+			aniAlias		("t_MagRun_2_FBTShoot"		1	"s_FBTShoot"			0.1	0.0	M.	"t_FiBCast_2_FiBShoot"		F)
+			aniAlias		("s_FBTShoot"			1	"s_FBTShoot"			0.0	0.0	M.	"s_FiBShoot"			F)
+			aniAlias		("t_FBTShoot_2_Stand"		1	""				0.0	0.1	M.	"t_FiBShoot_2_Stand"		F)
+			aniAlias		("t_MagRun_2_WndCast"		1	"s_WndCast"			0.1	0.0	M.	"t_MagRun_2_FiBCast"		F)
+			aniAlias		("s_WndCast"			1	"s_WndCast"			0.0	0.0	M.	"s_FiBCast"			F)
+			aniBlend		("t_WndCast_2_Stand"			""				0.2	0.2)
+			aniAlias		("t_WndCast_2_WndShoot"		1	"s_WndShoot"			0.0	0.0	M.	"t_FiBCast_2_FiBShoot"		F)
+			aniAlias		("s_WndShoot"			1	"s_WndShoot"			0.0	0.0	M.	"s_FiBShoot"			F)
+			aniAlias		("t_WndShoot_2_Stand"		1	""				0.0	0.1	M.	"t_FiBShoot_2_Stand"		F)
+			aniAlias		("t_MagRun_2_TrfShoot"		1	"s_TrfShoot"			0.1	0.0	M.	"t_MagRun_2_FeaShoot"		F)
+			aniAlias		("s_TrfShoot"			1	"s_TrfShoot"			0.0	0.0	M.	"s_FeaShoot"			F)
+			aniAlias		("t_TrfShoot_2_Stand"		1	""				0.0	0.1	M.	"t_FeaShoot_2_Stand"		F)
+			aniAlias		("t_MagRun_2_SumShoot"		1	"s_SumShoot"			0.1	0.0	M.	"t_MagRun_2_FeaShoot"		F)
+			aniAlias		("s_SumShoot"			1	"s_SumShoot"			0.0	0.0	M.	"s_FeaShoot"			F)
+			aniAlias		("t_SumShoot_2_Stand"		1	""				0.0	0.1	M.	"t_FeaShoot_2_Stand"		F)
+			aniAlias		("t_MagRun_2_MsdShoot"  	1	"s_MsdShoot" 			0.1	0.0	M. 	"t_MagRun_2_FeaShoot"  		F)
+			aniAlias		("s_MsdShoot"    		1	"s_MsdShoot" 			0.0	0.0	M. 	"s_FeaShoot"  			F)
+			aniAlias		("t_MsdShoot_2_Stand"  		1	""    				0.0	0.1	M. 	"t_FeaShoot_2_Stand"  		F)
+			aniAlias		("t_MagRun_2_StmShoot"  	1	"s_StmShoot" 			0.1	0.0	M. 	"t_MagRun_2_FeaShoot"  		F)
+			aniAlias		("s_StmShoot"    		1	"s_StmShoot" 			0.0	0.0	M. 	"s_FeaShoot"  			F)
+			aniAlias		("t_StmShoot_2_Stand"  		1	""    				0.0	0.1	M. 	"t_FeaShoot_2_Stand"  		F)
+			aniAlias		("t_MagRun_2_FrzShoot"		1	"s_FrzShoot"			0.1	0.0	M.	"t_FiBCast_2_FiBShoot"		F)
+			aniAlias		("s_FrzShoot"			1	"s_FrzShoot"			0.0	0.0	M.	"s_FiBShoot"			F)
+			aniAlias		("t_FrzShoot_2_Stand"		1	""				0.0	0.1	M.	"t_FiBShoot_2_Stand"		F)
+			aniAlias		("t_MagRun_2_SleShoot"		1	"s_SleShoot"			0.1	0.0	M.	"t_MagRun_2_HeaShoot"		F)
+			aniAlias		("s_SleShoot"			1	"s_SleShoot"			0.0	0.0	M.	"s_HeaShoot"			F)
+			aniAlias		("t_SleShoot_2_Stand"		1	""				0.0	0.1	M.	"t_HeaShoot_2_Stand"		F)
+			aniAlias		("t_MagRun_2_WhiShoot"		1	"s_WhiShoot"			0.1	0.0	M.	"t_FiBCast_2_FiBShoot"		F)
+			aniAlias		("s_WhiShoot"			1	"s_WhiShoot"			0.0	0.0	M.	"s_FiBShoot"			F)
+			aniAlias		("t_WhiShoot_2_Stand"		1	""				0.1	0.1	M.	"t_FiBShoot_2_Stand"		F)
+	}
+}
