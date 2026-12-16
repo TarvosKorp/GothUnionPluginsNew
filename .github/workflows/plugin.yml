@@ -64,16 +64,25 @@ jobs:
           $artifactDir = "artifact"
           New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
 
-          $dll = Join-Path $buildDir "$env:PLUGIN.dll"
+          $suffix = switch ($env:ENGINE) {
+  "G1"  { "_G1" }
+  "G2A" { "_G2A" }
+  "M2"  { "" }
+}
+$dllName = "$env:PLUGIN$suffix.dll"
+$dll = Join-Path $buildDir $dllName
           if (-not (Test-Path $dll)) {
             throw "Plugin DLL not found: $dll"
           }
-          Copy-Item $dll $artifactDir
+          Copy-Item $dll (Join-Path $artifactDir $dllName)
 
           $pluginDir = "src/Plugins/$env:PLUGIN"
           Get-ChildItem -Path $pluginDir -Recurse -File |
             Where-Object { $_.Extension -in @(".d", ".ini") } |
-            ForEach-Object { Copy-Item $_.FullName $artifactDir }
+            ForEach-Object {
+              $destinationName = if ($_.Extension -eq ".d") { "$env:PLUGIN.d" } else { $_.Name }
+              Copy-Item $_.FullName (Join-Path $artifactDir $destinationName)
+            }
 
           Get-ChildItem $artifactDir -File | Select-Object Name, Length
 
