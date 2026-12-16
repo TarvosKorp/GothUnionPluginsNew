@@ -16,12 +16,12 @@
 - Before changing hooks, class methods, signatures, or engine-specific behavior, inspect the pinned submodule sources. Do not guess signatures from the legacy Union SDK.
 - Do not copy the old Union SDK headers into this repository. They are a different API and can conflict with Framework headers.
 - Do not edit submodule contents or advance their revisions as part of ordinary plugin work.
-- Prefer `Union::CreateHook` with `SIGNATURE_OF(...)` when the Framework/Gothic API exposes the method. Signature lookup must use the matching engine HookSpace configured with `HOOKSPACE_WITH_SG_RC`; a plain `HOOKSPACE` does not load a signature table. CMake generates the tables from the pinned Gothic API `Names.txt` files and embeds them in the plugin DLL. Avoid hardcoded engine addresses unless no supported API signature exists and the reason is documented.
+- Prefer `Union::CreateHook` with `SIGNATURE_OF(...)` when the Framework/Gothic API exposes the method. Use the exact HookSpace setup from the pinned Framework template (`HOOKSPACE(<Gothic namespace>, condition)`) for each selected engine. Do not invent HookSpace constructors or embed `Names.txt` as DLL resources. Avoid hardcoded engine addresses unless no supported API signature exists and the reason is documented.
 
 ## Plugin architecture
 
 - Each plugin has its own directory under `src/Plugins/<PluginName>/`.
-- Each plugin has one `.ipp` entry file. CMake generates one `.cpp` that includes that entry in ordered G1 and G2A HookSpaces, so an M2 DLL initializes each engine's signature context before creating that engine's hooks.
+- Each plugin has one `.ipp` entry file. CMake generates one `.cpp` that includes that entry in ordered G1 and G2A HookSpaces, following `src/IppFileTemplate.in`.
 - Split features into focused `.inl` modules included by that plugin's `.ipp`. The G1 and G2A namespaces are instantiated sequentially in the same generated translation unit; modules may share state within each engine namespace.
 - Keep engine-specific behavior explicit with `ENGINE` / `GOTHIC_NAMESPACE` where necessary.
 - Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory so CMake and GitHub Actions can collect them.
