@@ -50,7 +50,7 @@ The exporter expands the plugin's `.ipp` entry and all local `.inl` modules into
 When **VDF** is enabled, the artifact contains an engine-specific VDF: `<PluginName>_G1.vdf` for G1, `<PluginName>_G2A.vdf` for G2A, and `<PluginName>.vdf` for M2. It replaces the loose DLL, `.d`, or `.ini` files. It is built with the Patrix template's GothicVDFS workflow and includes:
 - Plugin DLL in `System/Autorun`
 - `UnionAPI.dll` in `System/Autorun`
-- Plugin `.d` injection script in `System/Autorun`, if present
+- Plugin `.d` injection scripts in `System/Autorun`, if present
 - Plugin `.ini` configuration in `System`, if present
 - Additional files placed under `vdf/_Work` and `vdf/System`
 
