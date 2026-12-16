@@ -60,7 +60,7 @@ jobs:
           PLUGIN: ${{ inputs.plugin }}
           ENGINE: ${{ inputs.engine }}
           ALL_CPP: ${{ inputs['All-cpp'] }}
-          VDF: ${{ inputs.vdf }}
+          VDF: ${{ inputs.VDF }}
         run: |
           $buildDir = "out/build/$env:BUILD_PRESET"
           $artifactDir = "artifact"
