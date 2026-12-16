@@ -16,7 +16,7 @@ The first migration target is `zMiniPlugs`. Its feature set has now been moved i
 
 ## Dependencies
 
-The project uses Git submodules for Union API, Gothic API, and intrusive_ptr.
+The project uses Git submodules for Union API, Gothic API, and intrusive_ptr. During CMake configuration, the selected engines' Gothic API `Names.txt` files are converted into Union signature tables and embedded in the plugin DLL. No loose signature files are required in the game directory or build artifact.
 
 Clone the repository with its dependencies:
 
@@ -40,6 +40,7 @@ Requirements:
 - CMake 3.26 or newer
 - Ninja
 - Git
+- Windows PowerShell (5.1 or PowerShell 7; used to generate embedded hook signatures)
 
 Open the repository folder in Visual Studio or use a Developer PowerShell from the repository root.
 
