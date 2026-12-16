@@ -11,6 +11,12 @@ Three plugins are currently migrated: `zMiniPlugs`, `zDynaMap`, and `zUnBonusTra
 
 Each plugin declares its supported engines in `src/Plugins/<PluginName>/Plugin.cmake`. CMake validates the selected build profile during configuration: G1-only and G2A-only plugins cannot be built as M2, and unsupported workflow selections stop before compilation.
 
+| Plugin | G1 | G2A | M2 |
+| --- | :---: | :---: | :---: |
+| `zMiniPlugs` | Yes | Yes | Yes |
+| `zDynaMap` | Yes | Yes | Yes |
+| `zUnBonusTrain` | — | Yes | — |
+
 ## Dependencies
 The project uses pinned Git submodules for Union API, Gothic API, and intrusive_ptr. Signature lookup follows the Framework HookSpace setup; Gothic `Names.txt` exports are not embedded as DLL resources.
 
