@@ -23,6 +23,9 @@ function Expand-PluginSource {
     param(
         [Parameter(Mandatory = $true)]
         [string]$Path,
+        [Parameter(Mandatory = $true)]
+        [ValidateSet("G1", "G2A")]
+        [string]$TargetEngine,
         [string[]]$IncludeStack = @()
     )
 
@@ -32,8 +35,45 @@ function Expand-PluginSource {
     }
 
     $lines = [System.IO.File]::ReadAllLines($fullPath)
-    $result = [System.Collections.Generic.List[string]]::new()
 
+    # Plugin.ipp selects exactly one resurrection implementation at compile time.
+    # Resolve that top-level branch now, so each exported cpp contains only its engine's code.
+    if ($fullPath -eq [System.IO.Path]::GetFullPath($pluginEntry)) {
+        $filteredLines = [System.Collections.Generic.List[string]]::new()
+        $insideEngineSelection = $false
+        $activeBranch = ""
+
+        foreach ($line in $lines) {
+            if ($line -match '^\s*#ifdef\s+ENGINE_G1_ACTIVE\s*$') {
+                $insideEngineSelection = $true
+                $activeBranch = "G1"
+                continue
+            }
+            if ($insideEngineSelection -and $line -match '^\s*#else\s*$') {
+                $activeBranch = "G2A"
+                continue
+            }
+            if ($insideEngineSelection -and $line -match '^\s*#endif\s*$') {
+                $insideEngineSelection = $false
+                $activeBranch = ""
+                continue
+            }
+            if ($insideEngineSelection) {
+                if ($activeBranch -eq $TargetEngine) {
+                    $filteredLines.Add($line)
+                }
+                continue
+            }
+            $filteredLines.Add($line)
+        }
+
+        if ($insideEngineSelection) {
+            throw "Unterminated ENGINE_G1_ACTIVE selection in $fullPath"
+        }
+        $lines = $filteredLines.ToArray()
+    }
+
+    $result = [System.Collections.Generic.List[string]]::new()
     foreach ($line in $lines) {
         if ($line -match '^\s*#include\s+"([^"]+)"\s*$') {
             $includeName = $Matches[1]
@@ -44,7 +84,7 @@ function Expand-PluginSource {
                 $result.Add("// ============================================================================")
                 $result.Add("// BEGIN LOCAL MODULE: $includeName")
                 $result.Add("// ============================================================================")
-                $expanded = Expand-PluginSource -Path $includePath -IncludeStack ($IncludeStack + $fullPath)
+                $expanded = Expand-PluginSource -Path $includePath -TargetEngine $TargetEngine -IncludeStack ($IncludeStack + $fullPath)
                 foreach ($expandedLine in ($expanded -split "\n")) {
                     $result.Add($expandedLine.TrimEnd([char]13))
                 }
@@ -62,12 +102,12 @@ function Expand-PluginSource {
     return ($result -join [Environment]::NewLine)
 }
 
-$expandedPlugin = Expand-PluginSource -Path $pluginEntry
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
-
 $targets = if ($Engine -eq "M2") { @("G1", "G2A") } else { @($Engine) }
 
 foreach ($targetEngine in $targets) {
+    $expandedPlugin = Expand-PluginSource -Path $pluginEntry -TargetEngine $targetEngine
+
     if ($targetEngine -eq "G1") {
         $namespace = "Gothic_I_Classic"
         $engineConstant = "Engine_G1"
