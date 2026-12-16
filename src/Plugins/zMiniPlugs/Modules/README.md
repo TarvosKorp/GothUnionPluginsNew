@@ -1,14 +1,18 @@
 # zMiniPlugs modules
 
-Feature code is split into `.inl` files and included by the plugin's main `Plugin.ipp`. The `.inl` files are intentionally not compiled as independent translation units: they share plugin state and are compiled once in the engine-specific context created for G1, G2A, or both in M2.
+Feature code is split into `.inl` files and included by the plugin's main `Plugin.ipp`. These files are intentionally not compiled as independent translation units: they share plugin state and are compiled once in the engine-specific context created for G1, G2A, or both in M2.
 
-Planned feature modules:
+Implemented in the current migration pass:
 
+- `Shared.inl`
 - `ImmortalOff.inl`
+- `Lifecycle.inl`
+
+Still to port:
+
 - `ConsoleCommands.inl`
 - `MarvinKeys.inl`
 - `Resurrect_G1.inl`
 - `Resurrect_G2A.inl`
-- `Lifecycle.inl`
 
-The feature implementations are being ported from the legacy Union SDK code. Each module will be moved only after its Framework hook/API usage has been checked; the old repository remains the working reference during this process.
+The old repository remains the behavioral reference. Do not remove or modify its working branch as part of this migration.
