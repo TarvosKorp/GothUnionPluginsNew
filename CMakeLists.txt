@@ -19,10 +19,6 @@ project(${PLUGIN}
 	VERSION ${PROJECT_VERSION}
 )
 
-if (WIN32)
-	enable_language(RC)
-endif()
-
 if (NOT PROJECT_VERSION_PATCH)
 	set(PROJECT_VERSION_PATCH 0)
 endif()
@@ -64,68 +60,8 @@ generate_ipp_translation_units(
 	OUTPUT IPP_TRANSLATION_UNITS
 )
 
-# Convert the selected engines' Gothic Names.txt exports into Union signature
-# tables and embed them in the plugin DLL. This keeps SIGNATURE_OF hooks
-# self-contained: no loose signature files are needed beside the plugin.
-find_program(POWERSHELL_EXECUTABLE NAMES pwsh powershell REQUIRED)
-
-set(SIGNATURE_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/signatures")
-file(MAKE_DIRECTORY "${SIGNATURE_OUTPUT_DIR}")
-
-set(SIGNATURE_RC_FILE "${CMAKE_CURRENT_BINARY_DIR}/generated/Signatures.rc")
-set(SIGNATURE_RC_CONTENT "")
-
-if (GOTHIC_API_G1)
-	set(SIGNATURE_INPUT "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/union/gothic-api/ZenGin/Gothic_I_Classic/Names.txt")
-	set(SIGNATURE_OUTPUT "${SIGNATURE_OUTPUT_DIR}/Signatures_G1.tsv")
-	if (NOT EXISTS "${SIGNATURE_INPUT}")
-		message(FATAL_ERROR "Gothic API G1 Names.txt is missing. Initialize submodules recursively.")
-	endif()
-	execute_process(
-		COMMAND "${POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
-			-File "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Convert-Gothic-Names.ps1"
-			-Filename "${SIGNATURE_INPUT}"
-			-OutputFilename "${SIGNATURE_OUTPUT}"
-		RESULT_VARIABLE SIGNATURE_RESULT
-		ERROR_VARIABLE SIGNATURE_ERROR
-	)
-	if (NOT SIGNATURE_RESULT STREQUAL "0" OR NOT EXISTS "${SIGNATURE_OUTPUT}")
-		message(FATAL_ERROR "Failed to generate G1 signatures: ${SIGNATURE_ERROR}")
-	endif()
-	file(SIZE "${SIGNATURE_OUTPUT}" SIGNATURE_SIZE)
-	if (SIGNATURE_SIZE LESS 1)
-		message(FATAL_ERROR "Generated G1 signature table is empty.")
-	endif()
-	file(TO_CMAKE_PATH "${SIGNATURE_OUTPUT}" SIGNATURE_OUTPUT_RC)
-	string(APPEND SIGNATURE_RC_CONTENT "101 \"TXT\" \"${SIGNATURE_OUTPUT_RC}\"\n")
-endif()
-
-if (GOTHIC_API_G2A)
-	set(SIGNATURE_INPUT "${CMAKE_CURRENT_SOURCE_DIR}/dependencies/union/gothic-api/ZenGin/Gothic_II_Addon/Names.txt")
-	set(SIGNATURE_OUTPUT "${SIGNATURE_OUTPUT_DIR}/Signatures_G2A.tsv")
-	if (NOT EXISTS "${SIGNATURE_INPUT}")
-		message(FATAL_ERROR "Gothic API G2A Names.txt is missing. Initialize submodules recursively.")
-	endif()
-	execute_process(
-		COMMAND "${POWERSHELL_EXECUTABLE}" -NoProfile -ExecutionPolicy Bypass
-			-File "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Convert-Gothic-Names.ps1"
-			-Filename "${SIGNATURE_INPUT}"
-			-OutputFilename "${SIGNATURE_OUTPUT}"
-		RESULT_VARIABLE SIGNATURE_RESULT
-		ERROR_VARIABLE SIGNATURE_ERROR
-	)
-	if (NOT SIGNATURE_RESULT STREQUAL "0" OR NOT EXISTS "${SIGNATURE_OUTPUT}")
-		message(FATAL_ERROR "Failed to generate G2A signatures: ${SIGNATURE_ERROR}")
-	endif()
-	file(SIZE "${SIGNATURE_OUTPUT}" SIGNATURE_SIZE)
-	if (SIGNATURE_SIZE LESS 1)
-		message(FATAL_ERROR "Generated G2A signature table is empty.")
-	endif()
-	file(TO_CMAKE_PATH "${SIGNATURE_OUTPUT}" SIGNATURE_OUTPUT_RC)
-	string(APPEND SIGNATURE_RC_CONTENT "104 \"TXT\" \"${SIGNATURE_OUTPUT_RC}\"\n")
-endif()
-
-file(WRITE "${SIGNATURE_RC_FILE}" "${SIGNATURE_RC_CONTENT}")
+# The Framework template resolves engine-specific signatures through HookSpace.
+# Do not embed the Gothic Names.txt exports: they are not runtime resources.
 
 add_library(${CMAKE_PROJECT_NAME} SHARED)
 
@@ -133,8 +69,16 @@ target_sources(${CMAKE_PROJECT_NAME}
 	PRIVATE
 		${SRC}
 		${IPP_TRANSLATION_UNITS}
-		${SIGNATURE_RC_FILE}
 )
+
+if (GOTHIC_API_G1 AND GOTHIC_API_G2A)
+	set(PLUGIN_ENGINE_SUFFIX "")
+elseif (GOTHIC_API_G1)
+	set(PLUGIN_ENGINE_SUFFIX "_G1")
+else()
+	set(PLUGIN_ENGINE_SUFFIX "_G2A")
+endif()
+set_target_properties(${CMAKE_PROJECT_NAME} PROPERTIES OUTPUT_NAME "${PLUGIN}${PLUGIN_ENGINE_SUFFIX}")
 
 target_precompile_headers(${CMAKE_PROJECT_NAME}
 	PRIVATE
@@ -168,7 +112,7 @@ foreach(plugin_resource Plugin.d Plugin.ini)
 		add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
 			COMMAND ${CMAKE_COMMAND} -E copy_if_different
 				"${PLUGIN_DIR}/${plugin_resource}"
-				"$<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>/${plugin_resource}"
+				"$<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>/${PLUGIN}${plugin_resource}"
 		)
 	endif()
 endforeach()
