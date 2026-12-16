@@ -4,12 +4,18 @@ set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake/")
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 set(PROJECT_VERSION "1.0.0.0" CACHE STRING "Project version")
+set(PLUGIN "zMiniPlugs" CACHE STRING "Plugin selected for this build")
+set(PLUGIN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/Plugins/${PLUGIN}")
+
+if (NOT EXISTS "${PLUGIN_DIR}/Plugin.ipp")
+	message(FATAL_ERROR "Unknown or incomplete plugin '${PLUGIN}'. Expected: ${PLUGIN_DIR}/Plugin.ipp")
+endif()
 
 include(target_add_versioninfo)
 include(generate_ipp_translation_units)
 include(configure_msvc_wine_intellisense)
 
-project(UnionPlugin
+project(${PLUGIN}
 	DESCRIPTION "Union plugin for Gothic Games"
 	VERSION ${PROJECT_VERSION}
 )
@@ -38,7 +44,7 @@ if (GENERATE_UNION_API_DLL AND NOT GENERATE_VDF)
 endif()
 
 file(GLOB_RECURSE IPP_FILES CONFIGURE_DEPENDS
-	"src/*.ipp"
+	"${PLUGIN_DIR}/*.ipp"
 )
 
 file(GLOB_RECURSE SRC CONFIGURE_DEPENDS
@@ -82,6 +88,17 @@ target_add_versioninfo(${CMAKE_PROJECT_NAME}
 	COMPANY_NAME "Gothic Community"
 	PRODUCT_NAME "${CMAKE_PROJECT_NAME}"
 )
+
+# Copy plugin-side Daedalus scripts and configuration next to the DLL.
+foreach(plugin_resource Plugin.d Plugin.ini)
+	if (EXISTS "${PLUGIN_DIR}/${plugin_resource}")
+		add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different
+				"${PLUGIN_DIR}/${plugin_resource}"
+				"$<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>/${plugin_resource}"
+		)
+	endif()
+endforeach()
 
 if (GENERATE_VDF)
 	set(VDF_DIR "${PROJECT_SOURCE_DIR}/vdf/")
