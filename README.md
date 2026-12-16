@@ -7,7 +7,9 @@ A new Union Framework-based build system for the Gothic plugins. The legacy [Got
 - **G2A** — Gothic II: Night of the Raven
 - **M2** — one DLL built for both G1 and G2A
 
-Two plugins are currently migrated: `zMiniPlugs` and `zDynaMap`. Both use one `.ipp` entry and focused `.inl` modules. `zDynaMap` adds a smooth live map marker, movement while viewing the map, mouse turning, and configurable map fading. G1A and G2 Classic are intentionally not supported.
+Three plugins are currently migrated: `zMiniPlugs`, `zDynaMap`, and `zUnBonusTrain`. Each uses one `.ipp` entry and focused `.inl` modules. `zDynaMap` adds a smooth live map marker, movement while viewing the map, mouse turning, and configurable map fading. `zUnBonusTrain` is G2A-only. G1A and G2 Classic are intentionally not supported.
+
+Each plugin declares its supported engines in `src/Plugins/<PluginName>/Plugin.cmake`. CMake validates the selected build profile during configuration: G1-only and G2A-only plugins cannot be built as M2, and unsupported workflow selections stop before compilation.
 
 ## Dependencies
 The project uses pinned Git submodules for Union API, Gothic API, and intrusive_ptr. Signature lookup follows the Framework HookSpace setup; Gothic `Names.txt` exports are not embedded as DLL resources.
@@ -23,7 +25,7 @@ git submodule update --init --recursive
 
 ## GitHub Actions
 Open **Actions → Build Plugin → Run workflow** and select:
-- **Plugin** — `zMiniPlugs` or `zDynaMap`
+- **Plugin** — `zMiniPlugs`, `zDynaMap`, or `zUnBonusTrain`
 - **Target engine** — `G1`, `G2A`, or `M2`
 - **All-cpp** — enabled by default; exports complete flattened C++ source files for analysis
 - **VDF** — disabled by default; creates a complete VDF package instead of separate DLL and sidecar files
@@ -64,6 +66,9 @@ cmake . --preset M2-Release -DPLUGIN=zMiniPlugs
 cmake --build --preset M2-Release
 
 cmake . --preset G2A-Release -DPLUGIN=zDynaMap
+cmake --build --preset G2A-Release
+
+cmake . --preset G2A-Release -DPLUGIN=zUnBonusTrain
 cmake --build --preset G2A-Release
 ```
 
