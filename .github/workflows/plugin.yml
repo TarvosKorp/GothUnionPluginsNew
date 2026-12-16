@@ -65,18 +65,18 @@ jobs:
           $buildDir = "out/build/$env:BUILD_PRESET"
           $artifactDir = "artifact"
           New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
+          $suffix = switch ($env:ENGINE) {
+            "G1"  { "_G1" }
+            "G2A" { "_G2A" }
+            "M2"  { "" }
+          }
           if ($env:VDF -eq "true") {
-            $vdfName = "$env:PLUGIN.vdf"
+            $vdfName = "$env:PLUGIN$suffix.vdf"
             $vdf = Join-Path $buildDir "vdf/$vdfName"
             if (-not (Test-Path $vdf)) { throw "VDF package not found: $vdf" }
             Copy-Item $vdf (Join-Path $artifactDir $vdfName)
           }
           else {
-            $suffix = switch ($env:ENGINE) {
-              "G1"  { "_G1" }
-              "G2A" { "_G2A" }
-              "M2"  { "" }
-            }
             $dllName = "$env:PLUGIN$suffix.dll"
             $dll = Join-Path $buildDir $dllName
             if (-not (Test-Path $dll)) { throw "Plugin DLL not found: $dll" }

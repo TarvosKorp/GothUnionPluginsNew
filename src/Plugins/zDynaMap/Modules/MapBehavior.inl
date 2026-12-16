@@ -16,11 +16,6 @@ static void RefreshMapState() {
     g_mapOpenedAt = g_docOpen ? now : 0;
     g_frameDx = 0.0f;
 
-    g_nativeAnchorMap = current;
-    g_nativeAnchorCaptured = false;
-    g_nativeAnchorCorrectionReady = false;
-    g_nativeAnchorCorrectionX = 0;
-    g_nativeAnchorCorrectionY = 0;
 
     ResetSmoothArrow();
 }

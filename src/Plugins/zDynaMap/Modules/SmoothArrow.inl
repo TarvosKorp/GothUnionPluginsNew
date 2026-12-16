@@ -68,15 +68,16 @@ static void DrawSmoothArrow() {
     const int currentW = arrow.PixelSize.X;
     const int currentH = arrow.PixelSize.Y;
 
-    const int anchorOffsetX = g_nativeAnchorCorrectionReady
-        ? g_nativeAnchorCorrectionX : currentW / 2;
-    const int anchorOffsetY = g_nativeAnchorCorrectionReady
-        ? g_nativeAnchorCorrectionY : currentH / 2;
-
+    // PixelPosition is the native map marker's anchor, not the top-left
+    // corner of the replacement quad. The engine's first map update uses
+    // the anchor directly, while subsequent position refreshes shift it by
+    // half a marker. Restore the original anchor by adding one full marker
+    // dimension; using a captured movement delta here would mistake the
+    // hero's first movement for a coordinate correction.
     const float halfW = static_cast<float>(currentW) * 0.5f;
     const float halfH = static_cast<float>(currentH) * 0.5f;
-    const float cx = static_cast<float>(x + anchorOffsetX) + halfW;
-    const float cy = static_cast<float>(y + anchorOffsetY) + halfH;
+    const float cx = static_cast<float>(x + currentW);
+    const float cy = static_cast<float>(y + currentH);
     const int markerAlpha = (255 + g_mapCurrentAlpha + 1) / 2;
 
     const float lx[4] = { -halfW, halfW, halfW, -halfW };
@@ -124,36 +125,8 @@ static void __fastcall Hook_MapView_UpdatePosition(oCViewDocumentMap* self, void
 
     ((MapUpdatePositionFn)s_hookMapUpdatePosition)(self, edx);
 
-    if (!self || !g_pluginEnabled)
-        return;
-
-    if (g_nativeAnchorMap != self) {
-        g_nativeAnchorMap = self;
-        g_nativeAnchorCaptured = false;
-        g_nativeAnchorCorrectionReady = false;
-        g_nativeAnchorCorrectionX = 0;
-        g_nativeAnchorCorrectionY = 0;
-    }
-
-    const int nativeX = self->ViewArrow.PixelPosition.X;
-    const int nativeY = self->ViewArrow.PixelPosition.Y;
-    const int nativeW = self->ViewArrow.PixelSize.X;
-    const int nativeH = self->ViewArrow.PixelSize.Y;
-
-    if (!g_nativeAnchorCaptured && nativeW > 0 && nativeH > 0) {
-        g_nativeAnchorX = nativeX;
-        g_nativeAnchorY = nativeY;
-        g_nativeAnchorCaptured = true;
-    } else if (g_nativeAnchorCaptured && !g_nativeAnchorCorrectionReady) {
-        const int dx = g_nativeAnchorX - nativeX;
-        const int dy = g_nativeAnchorY - nativeY;
-        if ((dx != 0 || dy != 0) &&
-            dx >= -128 && dx <= 128 && dy >= -128 && dy <= 128) {
-            g_nativeAnchorCorrectionX = dx;
-            g_nativeAnchorCorrectionY = dy;
-            g_nativeAnchorCorrectionReady = true;
-        }
-    }
+    // Keep the native arrow hidden; its position is read directly by
+    // DrawSmoothArrow after the engine has updated the map view.
 }
 
 using ViewBlitFn = void(__fastcall*)(zCViewPrint*, void*);

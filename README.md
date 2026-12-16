@@ -39,7 +39,7 @@ When enabled, source files are placed in the artifact root:
 The exporter expands the plugin's `.ipp` entry and all local `.inl` modules into each source file, so the complete implementation can be reviewed without collecting separate module files.
 
 ### VDF package
-When **VDF** is enabled, the artifact contains `<PluginName>.vdf` instead of a loose DLL, `.d`, or `.ini` file. It is built with the Patrix template's GothicVDFS workflow and includes:
+When **VDF** is enabled, the artifact contains an engine-specific VDF: `<PluginName>_G1.vdf` for G1, `<PluginName>_G2A.vdf` for G2A, and `<PluginName>.vdf` for M2. It replaces the loose DLL, `.d`, or `.ini` files. It is built with the Patrix template's GothicVDFS workflow and includes:
 - Plugin DLL in `System/Autorun`
 - `UnionAPI.dll` in `System/Autorun`
 - Plugin `.d` injection script in `System/Autorun`, if present

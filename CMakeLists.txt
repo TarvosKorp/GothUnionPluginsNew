@@ -74,7 +74,7 @@ if (GENERATE_VDF)
 	file(COPY "${VDF_DIR}" DESTINATION "${VDF_BUILD_DIR}" FOLLOW_SYMLINK_CHAIN)
 	set(VDF_BUILD_VM_FILE "${VDF_BUILD_DIR}build.vm")
 	configure_file("${VDF_DIR}build.vm" "${VDF_BUILD_VM_FILE}")
-	set(VDF_OUTPUT_FILE "${VDF_BUILD_DIR}${CMAKE_PROJECT_NAME}.vdf")
+	set(VDF_OUTPUT_FILE "${VDF_BUILD_DIR}${PLUGIN}${PLUGIN_ENGINE_SUFFIX}.vdf")
 	if (GENERATE_UNION_API_DLL)
 		add_custom_target(copy_union_api_dll ALL
 			COMMAND ${CMAKE_COMMAND} -E make_directory "${VDF_BUILD_AUTORUN_DIR}"
@@ -104,9 +104,9 @@ if (GENERATE_VDF)
 		endif()
 	endforeach()
 	add_custom_target(build_vdf ALL
-		COMMAND ${CMAKE_COMMAND} -E echo "[VDF] Building ${CMAKE_PROJECT_NAME}.vdf ..."
+		COMMAND ${CMAKE_COMMAND} -E echo "[VDF] Building ${PLUGIN}${PLUGIN_ENGINE_SUFFIX}.vdf ..."
 		COMMAND ${CMAKE_COMMAND} "-DVDF_EXECUTABLE=${VDF_BUILD_DIR}/GothicVDFS.exe" "-DVDF_SCRIPT=${VDF_BUILD_VM_FILE}" "-DVDF_OUTPUT=${VDF_OUTPUT_FILE}" "-DVDF_WORKING_DIRECTORY=${VDF_BUILD_DIR}" -P "${CMAKE_SOURCE_DIR}/cmake/run_gothic_vdfs.cmake"
-		COMMAND ${CMAKE_COMMAND} -E echo "[VDF] ${CMAKE_PROJECT_NAME}.vdf build successfully!"
+		COMMAND ${CMAKE_COMMAND} -E echo "[VDF] ${PLUGIN}${PLUGIN_ENGINE_SUFFIX}.vdf build successfully!"
 		WORKING_DIRECTORY "${VDF_BUILD_DIR}"
 		DEPENDS ${CMAKE_PROJECT_NAME}
 	)

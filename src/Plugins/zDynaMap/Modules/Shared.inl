@@ -23,13 +23,6 @@ static float g_smoothArrowAngle = 1.57079632679f;
 static DWORD g_lastSmoothArrowAngleUpdate = 0;
 static bool g_smoothArrowTextureReady = false;
 
-static oCViewDocumentMap* g_nativeAnchorMap = nullptr;
-static bool g_nativeAnchorCaptured = false;
-static bool g_nativeAnchorCorrectionReady = false;
-static int g_nativeAnchorX = 0;
-static int g_nativeAnchorY = 0;
-static int g_nativeAnchorCorrectionX = 0;
-static int g_nativeAnchorCorrectionY = 0;
 
 // The Framework Gothic API exposes the actual class hierarchy. Use RTTI
 // instead of comparing engine-specific vtable addresses.
