@@ -55,7 +55,7 @@ static void RunConsole(const char* commandText) {
     zcon->Evaluate(zSTRING(commandText));
 
     if (!wasVisible &&
-        (strcmp(commandText, "kill") == 0 || strcmp(commandText, "toggle desktop") == 0))
+        (std::strcmp(commandText, "kill") == 0 || std::strcmp(commandText, "toggle desktop") == 0))
         zcon->Hide();
 
     ogame->game_testmode = oldMode;
