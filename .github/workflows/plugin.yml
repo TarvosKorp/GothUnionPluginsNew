@@ -33,6 +33,29 @@ jobs:
         with:
           submodules: recursive
           lfs: true
+      - name: Validate plugin target
+        shell: pwsh
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          ENGINE: ${{ inputs.engine }}
+        run: |
+          $metadataPath = "src/Plugins/$env:PLUGIN/Plugin.cmake"
+          if (-not (Test-Path $metadataPath)) { throw "Plugin metadata not found: $metadataPath" }
+          $metadata = Get-Content $metadataPath -Raw
+          $match = [regex]::Match($metadata, '(?m)^\s*set\s*\(\s*PLUGIN_SUPPORTED_ENGINES\s+([^)]*)\)')
+          if (-not $match.Success) { throw "Plugin $env:PLUGIN does not declare PLUGIN_SUPPORTED_ENGINES." }
+          $supported = $match.Groups[1].Value.Trim() -split '\s+'
+          $valid = switch ($env:ENGINE) {
+            "G1"  { $supported -contains "G1" }
+            "G2A" { $supported -contains "G2A" }
+            "M2"  { ($supported -contains "G1") -and ($supported -contains "G2A") }
+            default { $false }
+          }
+          if (-not $valid) {
+            $list = $supported -join ", "
+            throw "Plugin $env:PLUGIN does not support $env:ENGINE. Supported engines: $list. M2 requires both G1 and G2A."
+          }
+          Write-Host "Validated $env:PLUGIN for $env:ENGINE."
       - name: Set up MSVC
         uses: ./.github/actions/msvc-dev-cmd
         with:
