@@ -12,7 +12,7 @@ The legacy [GothUnionPlugins](https://github.com/TarvosKorp/GothUnionPlugins) re
 
 G1 and G2A are available as individual development builds. M2 is the combined release target. G1A and G2 Classic are intentionally not part of the target matrix.
 
-The first migration target is `zMiniPlugs`. Its `ImmortalOff` feature is the first module being ported; the remaining features are still pending. Other plugins will be added only after the common build base and this modular plugin have been established.
+The first migration target is `zMiniPlugs`. Its feature set has now been moved into modular Framework source; compilation and in-game validation are still pending. Other plugins will be added only after the common build base and this modular plugin have been established.
 
 ## Dependencies
 
