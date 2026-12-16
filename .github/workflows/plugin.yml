@@ -65,12 +65,12 @@ jobs:
           New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
 
           $suffix = switch ($env:ENGINE) {
-  "G1"  { "_G1" }
-  "G2A" { "_G2A" }
-  "M2"  { "" }
-}
-$dllName = "$env:PLUGIN$suffix.dll"
-$dll = Join-Path $buildDir $dllName
+            "G1"  { "_G1" }
+            "G2A" { "_G2A" }
+            "M2"  { "" }
+          }
+          $dllName = "$env:PLUGIN$suffix.dll"
+          $dll = Join-Path $buildDir $dllName
           if (-not (Test-Path $dll)) {
             throw "Plugin DLL not found: $dll"
           }
