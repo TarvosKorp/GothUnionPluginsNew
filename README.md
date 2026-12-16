@@ -12,7 +12,7 @@ The legacy [GothUnionPlugins](https://github.com/TarvosKorp/GothUnionPlugins) re
 
 G1 and G2A are available as individual development builds. M2 is the combined release target. G1A and G2 Classic are intentionally not part of the target matrix.
 
-The first migration target is `zMiniPlugs`. Other plugins will be added only after the common build base and this modular plugin have been established.
+The first migration target is `zMiniPlugs`. Its `ImmortalOff` feature is the first module being ported; the remaining features are still pending. Other plugins will be added only after the common build base and this modular plugin have been established.
 
 ## Dependencies
 
@@ -74,7 +74,7 @@ Select:
 
 The workflow checks out all submodules, builds only the selected plugin for the selected target, and uploads the plugin DLL together with any `.d` and `.ini` files found in that plugin's directory.
 
-The workflow is manual-only. It does not build every plugin on each push.
+The workflow is manual-only. It does not build every plugin on each push. The plugin DLL links dynamically to Union API, so the target Gothic installation must already have the Union Framework runtime (`UnionAPI.dll`). The artifact intentionally contains only the plugin DLL and any plugin `.d` / `.ini` sidecar files.
 
 ## Plugin source layout
 
