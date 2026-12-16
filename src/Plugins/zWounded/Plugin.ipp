@@ -18,7 +18,7 @@ static void UpdateWoundedOverlays(oCGame* game) {
 
     g_lastWoundedScan = now;
 
-    if (!game || game->IsInLoadSave() || !player || !player->GetModel())
+    if (!game || game->inLoadSaveGame || !player || !player->GetModel())
         return;
 
     oCWorld* world = game->GetGameWorld();
@@ -39,11 +39,11 @@ static void UpdateWoundedOverlays(oCGame* game) {
             continue;
 
         zCModel* model = npc->GetModel();
-        if (!model)
+        if (!model || model->modelProtoList.GetNum() <= 0)
             continue;
 
-        zCModelPrototype* proto = model->GetModelProto();
-        if (!proto || proto->GetModelProtoName() != "HUMANS")
+        zCModelPrototype* proto = model->modelProtoList[0];
+        if (!proto || proto->modelProtoName != "HUMANS")
             continue;
 
         present.insert(npc);
@@ -51,6 +51,7 @@ static void UpdateWoundedOverlays(oCGame* game) {
         auto state = g_woundedNpcs.find(npc);
         bool overlayApplied = state != g_woundedNpcs.end() && state->second == npc->instanz;
 
+        // A reused NPC address must not inherit the previous occupant's state.
         if (state != g_woundedNpcs.end() && !overlayApplied) {
             g_woundedNpcs.erase(state);
             state = g_woundedNpcs.end();
@@ -70,6 +71,7 @@ static void UpdateWoundedOverlays(oCGame* game) {
         }
     }
 
+    // Forget NPCs that have left the current world.
     for (auto it = g_woundedNpcs.begin(); it != g_woundedNpcs.end();) {
         if (present.find(it->first) == present.end())
             it = g_woundedNpcs.erase(it);
@@ -77,7 +79,6 @@ static void UpdateWoundedOverlays(oCGame* game) {
             ++it;
     }
 }
-
 
 using OGameRenderFn = void(__fastcall*)(oCGame*, void*);
 static void __fastcall Hook_oCGame_Render(oCGame* self, void* vtable);
