@@ -21,8 +21,8 @@
 ## Plugin architecture
 
 - Each plugin has its own directory under `src/Plugins/<PluginName>/`.
-- Each plugin has one engine-specific `.ipp` entry file. CMake generates a translation unit for each selected engine.
-- Split features into focused `.inl` modules included by that plugin's `.ipp`. These modules share one translation unit and may share internal state.
+- Each plugin has one `.ipp` entry file. CMake generates one `.cpp` that includes that entry in ordered G1 and G2A HookSpaces, so an M2 DLL initializes each engine's signature context before creating that engine's hooks.
+- Split features into focused `.inl` modules included by that plugin's `.ipp`. The G1 and G2A namespaces are instantiated sequentially in the same generated translation unit; modules may share state within each engine namespace.
 - Keep engine-specific behavior explicit with `ENGINE` / `GOTHIC_NAMESPACE` where necessary.
 - Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory so CMake and GitHub Actions can collect them.
 
