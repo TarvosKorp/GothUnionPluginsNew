@@ -48,18 +48,3 @@ static void RestoreImmortalFlag() {
 
     g_strippedNpcs.DeleteList();
 }
-
-static void PollImmortalOffOption() {
-    static int counter = 0;
-    if (!zoptions || ++counter < 30)
-        return;
-
-    counter = 0;
-    const bool enabled = zoptions->ReadInt("zMiniPlugs", "ImmortalOff", 1) != 0;
-
-    if (enabled != g_immortalOff) {
-        g_immortalOff = enabled;
-        if (!g_immortalOff)
-            RestoreImmortalFlag();
-    }
-}
