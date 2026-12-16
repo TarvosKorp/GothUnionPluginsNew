@@ -105,7 +105,7 @@ function Convert-Gothic-Names
 
     if ($OutputFilename)
     {
-        Set-Content -Path $OutputFilename -Value ([string]::Join("`n", $output)) -Force -ErrorVariable $ErrorMessage
+        Set-Content -Path $OutputFilename -Value ([string]::Join("`n", $output)) -Encoding ASCII -Force -ErrorVariable $ErrorMessage
         if ($ErrorMessage)
         {
             Write-Error "Could not save the file: $ErrorMessage"
