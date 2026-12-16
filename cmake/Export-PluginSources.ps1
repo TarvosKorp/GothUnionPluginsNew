@@ -12,7 +12,7 @@ function Expand-PluginSource {
     param([Parameter(Mandatory = $true)][string]$Path, [string[]]$IncludeStack = @())
     $fullPath = [System.IO.Path]::GetFullPath($Path)
     if ($IncludeStack -contains $fullPath) { throw "Circular local include detected: $fullPath" }
-    $relativePath = [System.IO.Path]::GetRelativePath((Get-Location).Path, $fullPath).Replace("`\", "/")
+    $relativePath = [System.IO.Path]::GetRelativePath((Get-Location).Path, $fullPath).Replace([char]92, [char]47)
     $content = Get-Content -LiteralPath $fullPath -Raw
     $pattern = '(?m)^[ \t]*#include[ \t]+"([^"]+)"[ \t]*$'
     $evaluator = [System.Text.RegularExpressions.MatchEvaluator]{
