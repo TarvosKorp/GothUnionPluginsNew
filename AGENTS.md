@@ -16,7 +16,7 @@
 - Before changing hooks, class methods, signatures, or engine-specific behavior, inspect the pinned submodule sources. Do not guess signatures from the legacy Union SDK.
 - Do not copy the old Union SDK headers into this repository. They are a different API and can conflict with Framework headers.
 - Do not edit submodule contents or advance their revisions as part of ordinary plugin work.
-- Prefer `Union::CreateHook` with `SIGNATURE_OF(...)` when the Framework/Gothic API exposes the method. Avoid hardcoded engine addresses unless no supported API signature exists and the reason is documented.
+- Prefer `Union::CreateHook` with `SIGNATURE_OF(...)` when the Framework/Gothic API exposes the method. Signature lookup must use the matching engine HookSpace configured with `HOOKSPACE_WITH_SG_RC`; a plain `HOOKSPACE` does not load a signature table. CMake generates the tables from the pinned Gothic API `Names.txt` files and embeds them in the plugin DLL. Avoid hardcoded engine addresses unless no supported API signature exists and the reason is documented.
 
 ## Plugin architecture
 
