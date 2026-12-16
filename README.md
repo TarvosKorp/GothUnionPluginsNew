@@ -81,7 +81,7 @@ The workflow is manual-only. It does not build every plugin on each push. The pl
 
 Each plugin lives in its own directory under `src/Plugins/`.
 
-A plugin's main `.ipp` file is compiled once for every engine enabled by the selected CMake preset. Feature-level implementation files can be split into `.inl` modules and included by that main file. This keeps module boundaries clear while allowing modules to share internal state without creating unnecessary translation units.
+A plugin has one main `.ipp` entry. CMake generates a single `.cpp` that includes it in ordered G1 and G2A HookSpaces (only the selected engines are active). This is important because Union Framework keeps the active HookSpace/signature context globally during static hook registration. Feature implementations are split into `.inl` modules included by the entry file, so they share state within each engine namespace without introducing extra translation units.
 
 Current plugin:
 
