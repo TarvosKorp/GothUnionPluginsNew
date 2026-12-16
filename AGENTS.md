@@ -3,7 +3,7 @@
 ## Project boundaries
 - This repository is the new Union Framework/CMake migration workspace.
 - The legacy repository `TarvosKorp/GothUnionPlugins` must remain untouched.
-- The only plugin currently in scope is `zMiniPlugs`. Do not migrate other plugins unless explicitly requested.
+- Plugins currently in scope: `zMiniPlugs` and `zDynaMap`. Do not migrate additional plugins unless explicitly requested.
 - Preserve the target matrix: G1, G2A, and M2 (one DLL built for G1 + G2A). Do not add G1A or G2 Classic.
 
 ## API and dependencies
@@ -31,3 +31,16 @@
 - `VDF` is disabled by default. When enabled, the artifact contains the complete VDF instead of loose DLL and sidecar files. The volume includes the plugin DLL, UnionAPI.dll, plugin Daedalus/config files, and files staged under `vdf/_Work` or `vdf/System`.
 - Without VDF, the artifact contains the plugin DLL and any plugin `.d` / `.ini` files, plus optional exported C++ source files.
 - Keep Union API dynamically linked. The installed runtime supplies `UnionAPI.dll`; VDF packaging includes it in `System/Autorun`.
+
+
+## zDynaMap migration
+- Use the legacy `zDynaMap` branch in `TarvosKorp/GothUnionPlugins` as the behavioral reference.
+- Preserve the smooth marker, movement unlock, mouse turning, and configurable map fade.
+- Use the pinned Gothic API class signatures with `SIGNATURE_OF`; do not reintroduce raw engine addresses or vtable comparisons.
+- Keep the Daedalus settings menu in `src/Plugins/zDynaMap/Plugin.d`; it depends on `zUnionMenu.d`.
+- Do not call the migration complete until G1, G2A, and M2 have been built and manually tested.
+
+
+## Branching policy
+- All plugin migrations and fixes are committed directly to `main`.
+- Do not create plugin-specific or feature branches in this repository.
