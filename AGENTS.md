@@ -1,42 +1,33 @@
 # Agent instructions
 
 ## Project boundaries
-
 - This repository is the new Union Framework/CMake migration workspace.
 - The legacy repository `TarvosKorp/GothUnionPlugins` must remain untouched.
 - The only plugin currently in scope is `zMiniPlugs`. Do not migrate other plugins unless explicitly requested.
-- Preserve the target matrix: G1, G2A, and M2 (one DLL for G1 + G2A). Do not add G1A or G2 Classic.
+- Preserve the target matrix: G1, G2A, and M2 (one DLL built for G1 + G2A). Do not add G1A or G2 Classic.
 
 ## API and dependencies
-
-- The exact Union Framework and Gothic API sources are Git submodules under:
-  - `dependencies/union/union-api`
-  - `dependencies/union/gothic-api`
-  - `dependencies/intrusive_ptr`
+- The exact Union Framework and Gothic API sources are Git submodules under `dependencies/union/union-api`, `dependencies/union/gothic-api`, and `dependencies/intrusive_ptr`.
 - Before changing hooks, class methods, signatures, or engine-specific behavior, inspect the pinned submodule sources. Do not guess signatures from the legacy Union SDK.
-- Do not copy the old Union SDK headers into this repository. They are a different API and can conflict with Framework headers.
-- Do not edit submodule contents or advance their revisions as part of ordinary plugin work.
-- Prefer `Union::CreateHook` with `SIGNATURE_OF(...)` when the Framework/Gothic API exposes the method. Use the exact HookSpace setup from the pinned Framework template (`HOOKSPACE(<Gothic namespace>, condition)`) for each selected engine. Do not invent HookSpace constructors or embed `Names.txt` as DLL resources. Avoid hardcoded engine addresses unless no supported API signature exists and the reason is documented.
+- Do not copy the old Union SDK headers into this repository. Do not edit submodule contents or advance their revisions as part of ordinary plugin work.
+- Prefer `Union::CreateHook` with `SIGNATURE_OF(...)` when exposed. Use the exact `HOOKSPACE(<Gothic namespace>, condition)` setup from the pinned Framework template. Do not invent HookSpace constructors or embed `Names.txt` as DLL resources.
 
 ## Plugin architecture
-
-- Each plugin has its own directory under `src/Plugins/<PluginName>/`.
-- Each plugin has one `.ipp` entry file. CMake generates one `.cpp` that includes that entry in ordered G1 and G2A HookSpaces, following `src/IppFileTemplate.in`.
-- Split features into focused `.inl` modules included by that plugin's `.ipp`. The G1 and G2A namespaces are instantiated sequentially in the same generated translation unit; modules may share state within each engine namespace.
+- Each plugin has its own directory under `src/Plugins/<PluginName>/` and one `.ipp` entry file.
+- Split features into focused `.inl` modules included by that plugin's `.ipp`. Keep local module includes relative to the including file.
 - Keep engine-specific behavior explicit with `ENGINE` / `GOTHIC_NAMESPACE` where necessary.
-- Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory so CMake and GitHub Actions can collect them.
+- Keep plugin sidecar files (`.d` and `.ini`) inside the plugin directory.
 
 ## zMiniPlugs migration
-
 - Use the legacy `zMiniPlugs` branch as the behavioral reference.
 - Preserve existing behavior unless a change is required by the Framework API or explicitly requested.
-- Keep the features separated: ImmortalOff, ConsoleAdds, Marvin keys, and the G1/G2A-specific resurrection logic.
+- Keep ImmortalOff, ConsoleAdds, Marvin keys, and G1/G2A-specific resurrection logic separated.
 - Do not call the migration complete until G1, G2A, and M2 have been built and manually tested.
 
 ## Build and workflow
-
-- GitHub Actions is the build system; the workflow is manual-only.
-- Available build targets are G1, G2A, and M2.
-- Do not add automatic build triggers or run builds merely to create extra Actions history. Build only when explicitly requested.
-- The normal artifact contains only the plugin DLL and any plugin `.d` / `.ini` files.
-- Keep Union API dynamically linked. The installed Union Framework runtime supplies `UnionAPI.dll`.
+- GitHub Actions is manual-only. Do not add automatic build triggers or run builds merely to create extra Actions history.
+- Available targets are G1, G2A, and M2.
+- `All-cpp` is enabled by default and exports flattened, engine-specific source files; M2 exports both G1 and G2A files.
+- `VDF` is disabled by default. When enabled, the artifact contains the complete VDF instead of loose DLL and sidecar files. The volume includes the plugin DLL, UnionAPI.dll, plugin Daedalus/config files, and files staged under `vdf/_Work` or `vdf/System`.
+- Without VDF, the artifact contains the plugin DLL and any plugin `.d` / `.ini` files, plus optional exported C++ source files.
+- Keep Union API dynamically linked. The installed runtime supplies `UnionAPI.dll`; VDF packaging includes it in `System/Autorun`.

@@ -1,13 +1,8 @@
-# zMiniPlugs — Framework port
+# zMiniPlugs — Union Framework port
 
-This is the first plugin migrated from the legacy Union SDK builder. The old working implementation remains untouched in [GothUnionPlugins, branch zMiniPlugs](https://github.com/TarvosKorp/GothUnionPlugins/tree/zMiniPlugs).
+The plugin is organized as one `.ipp` entry point and focused `.inl` modules. The working legacy Union SDK implementation remains untouched in [GothUnionPlugins, branch zMiniPlugs](https://github.com/TarvosKorp/GothUnionPlugins/tree/zMiniPlugs).
 
-## Module layout
-
-The plugin has one `.ipp` entry. CMake generates one `.cpp` that includes it first in the G1 namespace and then in the G2A namespace when building M2. Each engine's HookSpace and embedded signature table are therefore activated immediately before that engine's hooks are registered. Feature implementations are split into focused `.inl` modules included by `Plugin.ipp`.
-
-Current modules:
-
+## Modules
 - `Shared.inl` — shared state, logging, screen messages, and key helpers.
 - `ImmortalOff.inl` — removal/restoration of the NPC immortality flag.
 - `DelayedRoutines.inl` — wait for NPC stand-up animation before restarting daily routine.
@@ -19,9 +14,7 @@ Current modules:
 - `Plugin.d` — original Daedalus settings menu.
 
 ## Framework adaptation
+Legacy `CInvoke` hooks and Union SDK callbacks have been replaced with Framework `Union::CreateHook` registrations and engine-specific `SIGNATURE_OF` lookups. The key helpers use the Gothic API input object. Engine-specific behavior is selected by API compile definitions (`__G1` / `__G2A`).
 
-Legacy `CInvoke` hooks and Union SDK application callbacks have been replaced with Union Framework `Union::CreateHook` registrations and engine-specific `SIGNATURE_OF` lookups. The key helpers use the Gothic API input object. Engine-specific behavior is selected by the API compile definitions (`__G1` / `__G2A`).
-
-## Migration status
-
-The feature logic has been moved into the modular Framework source. Its G1/G2A hook contexts and signature tables are now generated and embedded by CMake. It has not yet been compiled or tested in-game. Treat the legacy branch as the known-working reference until G1, G2A, and M2 builds have been validated.
+## Build outputs
+The manual workflow can produce individual G1/G2A DLLs or a combined M2 DLL. Its optional All-cpp export expands the `.ipp` entry and all local `.inl` modules into engine-specific, self-contained source files. The optional VDF mode packages the plugin and runtime dependencies into a complete volume.

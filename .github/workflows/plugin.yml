@@ -1,5 +1,4 @@
 name: Build Plugin
-
 on:
   workflow_dispatch:
     inputs:
@@ -7,85 +6,94 @@ on:
         description: Plugin to build
         required: true
         type: choice
-        options:
-          - zMiniPlugs
+        options: [zMiniPlugs]
       engine:
         description: Target engine
         required: true
         type: choice
-        options:
-          - G1
-          - G2A
-          - M2
-
+        options: [G1, G2A, M2]
+      all_cpp:
+        description: Include complete engine-specific C++ source file(s)
+        required: true
+        type: boolean
+        default: true
+      vdf:
+        description: Package the plugin as a VDF instead of separate DLL and sidecar files
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
       - name: Checkout repository and dependencies
         uses: actions/checkout@v7
         with:
           submodules: recursive
           lfs: true
-
       - name: Set up MSVC
         uses: ./.github/actions/msvc-dev-cmd
         with:
           arch: x86
-
       - name: Configure
         shell: pwsh
         env:
           PLUGIN: ${{ inputs.plugin }}
           ENGINE: ${{ inputs.engine }}
+          VDF: ${{ inputs.vdf }}
         run: |
           $preset = "$env:ENGINE-Release"
-          cmake . --preset $preset -DPLUGIN="$env:PLUGIN"
+          $generateVdf = if ($env:VDF -eq "true") { "ON" } else { "OFF" }
+          cmake . --preset $preset -DPLUGIN="$env:PLUGIN" -DGENERATE_VDF="$generateVdf"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "BUILD_PRESET=$preset" >> $env:GITHUB_ENV
-
       - name: Build
         shell: pwsh
         run: |
           cmake --build --preset "$env:BUILD_PRESET"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
       - name: Collect plugin files
         shell: pwsh
         env:
           PLUGIN: ${{ inputs.plugin }}
           ENGINE: ${{ inputs.engine }}
+          ALL_CPP: ${{ inputs.all_cpp }}
+          VDF: ${{ inputs.vdf }}
         run: |
           $buildDir = "out/build/$env:BUILD_PRESET"
           $artifactDir = "artifact"
           New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
-
-          $suffix = switch ($env:ENGINE) {
-            "G1"  { "_G1" }
-            "G2A" { "_G2A" }
-            "M2"  { "" }
+          if ($env:VDF -eq "true") {
+            $vdfName = "$env:PLUGIN.vdf"
+            $vdf = Join-Path $buildDir "vdf/$vdfName"
+            if (-not (Test-Path $vdf)) { throw "VDF package not found: $vdf" }
+            Copy-Item $vdf (Join-Path $artifactDir $vdfName)
           }
-          $dllName = "$env:PLUGIN$suffix.dll"
-          $dll = Join-Path $buildDir $dllName
-          if (-not (Test-Path $dll)) {
-            throw "Plugin DLL not found: $dll"
-          }
-          Copy-Item $dll (Join-Path $artifactDir $dllName)
-
-          $pluginDir = "src/Plugins/$env:PLUGIN"
-          Get-ChildItem -Path $pluginDir -Recurse -File |
-            Where-Object { $_.Extension -in @(".d", ".ini") } |
-            ForEach-Object {
-              $destinationName = if ($_.Extension -eq ".d") { "$env:PLUGIN.d" } else { $_.Name }
-              Copy-Item $_.FullName (Join-Path $artifactDir $destinationName)
+          else {
+            $suffix = switch ($env:ENGINE) {
+              "G1"  { "_G1" }
+              "G2A" { "_G2A" }
+              "M2"  { "" }
             }
-
+            $dllName = "$env:PLUGIN$suffix.dll"
+            $dll = Join-Path $buildDir $dllName
+            if (-not (Test-Path $dll)) { throw "Plugin DLL not found: $dll" }
+            Copy-Item $dll (Join-Path $artifactDir $dllName)
+            $pluginDir = "src/Plugins/$env:PLUGIN"
+            Get-ChildItem -Path $pluginDir -Recurse -File |
+              Where-Object { $_.Extension -in @(".d", ".ini") } |
+              ForEach-Object {
+                $destinationName = if ($_.Extension -eq ".d") { "$env:PLUGIN.d" } else { $_.Name }
+                Copy-Item $_.FullName (Join-Path $artifactDir $destinationName)
+              }
+          }
+          if ($env:ALL_CPP -eq "true") {
+            ./cmake/Export-PluginSources.ps1 -Plugin "$env:PLUGIN" -Engine "$env:ENGINE" -OutputDirectory $artifactDir
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
           Get-ChildItem $artifactDir -File | Select-Object Name, Length
-
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
