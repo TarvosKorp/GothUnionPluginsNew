@@ -26,6 +26,18 @@ function(generate_ipp_translation_units)
     while(GothicEngines)
         list(POP_FRONT GothicEngines PlatformSuffix GothicNamespace)
 
+        if (PlatformSuffix STREQUAL "G1")
+            set(SignatureResourceID 101)
+        elseif (PlatformSuffix STREQUAL "G1A")
+            set(SignatureResourceID 102)
+        elseif (PlatformSuffix STREQUAL "G2")
+            set(SignatureResourceID 103)
+        elseif (PlatformSuffix STREQUAL "G2A")
+            set(SignatureResourceID 104)
+        else()
+            message(FATAL_ERROR "No signature resource ID configured for engine ${PlatformSuffix}")
+        endif()
+
         string(TOLOWER "${PlatformSuffix}" platform_suffix_lowercase)
 
         foreach(ipp ${ARG_INPUT})
