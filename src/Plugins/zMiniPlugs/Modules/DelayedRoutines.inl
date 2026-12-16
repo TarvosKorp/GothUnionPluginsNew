@@ -4,13 +4,13 @@
 struct MiniDelayedRtn {
     oCNpc* npc;
     int age;
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
     int wasDefeatedBySc;
 #endif
 };
 
 static const int MINI_RTN_MIN_FRAMES = 20;
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
 static const int MINI_RTN_TIMEOUT = 1800;
 #else
 static const int MINI_RTN_TIMEOUT = 600;
@@ -24,7 +24,7 @@ static void QueueDelayedRtn(oCNpc* npc) {
     for (int i = 0; i < g_delayedCount; i++) {
         if (g_delayedRtns[i].npc == npc) {
             g_delayedRtns[i].age = 0;
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
             g_delayedRtns[i].wasDefeatedBySc = npc->aiscriptvars[MINI_AIV_WASDEFEATEDBYSC];
 #endif
             return;
@@ -36,7 +36,7 @@ static void QueueDelayedRtn(oCNpc* npc) {
 
     g_delayedRtns[g_delayedCount].npc = npc;
     g_delayedRtns[g_delayedCount].age = 0;
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
     g_delayedRtns[g_delayedCount].wasDefeatedBySc = npc->aiscriptvars[MINI_AIV_WASDEFEATEDBYSC];
 #endif
     g_delayedCount++;
@@ -57,7 +57,7 @@ static void ProcessDelayedRtns() {
         }
 
         int age = ++g_delayedRtns[i].age;
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
         int oldWasDefeatedBySc = g_delayedRtns[i].wasDefeatedBySc;
 #endif
 
@@ -71,7 +71,7 @@ static void ProcessDelayedRtns() {
 
         RemoveDelayed(i);
         npc->state.ClearAIState();
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
         npc->aiscriptvars[MINI_AIV_WASDEFEATEDBYSC] = oldWasDefeatedBySc;
 #endif
         npc->state.StartRtnState(1);
