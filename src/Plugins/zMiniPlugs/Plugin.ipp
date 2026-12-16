@@ -12,7 +12,7 @@ namespace GOTHIC_NAMESPACE {
 #include "Modules/ImmortalOff.inl"
 #include "Modules/DelayedRoutines.inl"
 
-#ifdef __G1
+#ifdef ENGINE_G1_ACTIVE
 #include "Modules/Resurrect_G1.inl"
 #else
 #include "Modules/Resurrect_G2A.inl"
