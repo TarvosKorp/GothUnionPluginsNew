@@ -1,5 +1,5 @@
 // zMiniPlugs — Union Framework port.
-// Each selected engine gets its own generated translation unit and HookSpace.
+// One generated translation unit includes the plugin once per selected engine.
 
 #include <Windows.h>
 #include <Union/String.h>
