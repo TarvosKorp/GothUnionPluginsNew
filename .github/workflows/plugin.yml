@@ -120,8 +120,9 @@ jobs:
               }
             $resourcesDir = Join-Path $pluginDir "Resources"
             if (Test-Path $resourcesDir -PathType Container) {
-              Get-ChildItem -Path $resourcesDir -Recurse -File | ForEach-Object {
-                $relativePath = $_.FullName.Substring($resourcesDir.Length).TrimStart([char[]]@('\\', '/'))
+              $resourcesRoot = (Resolve-Path $resourcesDir).Path
+              Get-ChildItem -Path $resourcesRoot -Recurse -File | ForEach-Object {
+                $relativePath = $_.FullName.Substring($resourcesRoot.Length).TrimStart([char[]]@('\', '/'))
                 $destination = Join-Path $artifactDir $relativePath
                 $destinationDirectory = Split-Path -Parent $destination
                 New-Item -ItemType Directory -Force -Path $destinationDirectory | Out-Null
