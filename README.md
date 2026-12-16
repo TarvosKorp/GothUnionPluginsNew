@@ -7,7 +7,7 @@ A new Union Framework-based build system for the Gothic plugins. The legacy [Got
 - **G2A** — Gothic II: Night of the Raven
 - **M2** — one DLL built for both G1 and G2A
 
-Three plugins are currently migrated: `zMiniPlugs`, `zDynaMap`, and `zUnBonusTrain`. Each uses one `.ipp` entry and focused `.inl` modules. `zDynaMap` adds a smooth live map marker, movement while viewing the map, mouse turning, and configurable map fading. `zUnBonusTrain` is G2A-only. G1A and G2 Classic are intentionally not supported.
+Four plugins are currently migrated: `zMiniPlugs`, `zDynaMap`, `zUnBonusTrain`, and `zWounded`. `zDynaMap` adds a smooth live map marker, movement while viewing the map, mouse turning, and configurable map fading. `zUnBonusTrain` is G2A-only. `zWounded` applies a wounded animation overlay to humanoid NPCs at 9% health or lower. G1A and G2 Classic are intentionally not supported.
 
 Each plugin declares its supported engines in `src/Plugins/<PluginName>/Plugin.cmake`. CMake validates the selected build profile during configuration: G1-only and G2A-only plugins cannot be built as M2, and unsupported workflow selections stop before compilation.
 
@@ -16,6 +16,7 @@ Each plugin declares its supported engines in `src/Plugins/<PluginName>/Plugin.c
 | `zMiniPlugs` | Yes | Yes | Yes |
 | `zDynaMap` | Yes | Yes | Yes |
 | `zUnBonusTrain` | — | Yes | — |
+| `zWounded` | Yes | Yes | Yes |
 
 ## Dependencies
 The project uses pinned Git submodules for Union API, Gothic API, and intrusive_ptr. Signature lookup follows the Framework HookSpace setup; Gothic `Names.txt` exports are not embedded as DLL resources.
@@ -31,7 +32,7 @@ git submodule update --init --recursive
 
 ## GitHub Actions
 Open **Actions → Build Plugin → Run workflow** and select:
-- **Plugin** — `zMiniPlugs`, `zDynaMap`, or `zUnBonusTrain`
+- **Plugin** — `zMiniPlugs`, `zDynaMap`, `zUnBonusTrain`, or `zWounded`
 - **Target engine** — `G1`, `G2A`, or `M2`
 - **All-cpp** — enabled by default; exports complete flattened C++ source files for analysis
 - **VDF** — disabled by default; creates a complete VDF package instead of separate DLL and sidecar files
@@ -44,19 +45,19 @@ When enabled, source files are placed in the artifact root:
 | G2A | `<PluginName>_G2A.cpp` |
 | M2 | `<PluginName>_G1.cpp` and `<PluginName>_G2A.cpp` |
 
-The exporter expands the plugin's `.ipp` entry and all local `.inl` modules into each source file, so the complete implementation can be reviewed without collecting separate module files.
+The exporter expands the plugin's `.ipp` entry and all local `.inl` modules into each source file, so the complete implementation can be reviewed without collecting separate modules.
 
 ### VDF package
-When **VDF** is enabled, the artifact contains an engine-specific VDF: `<PluginName>_G1.vdf` for G1, `<PluginName>_G2A.vdf` for G2A, and `<PluginName>.vdf` for M2. It replaces the loose DLL, `.d`, or `.ini` files. It is built with the Patrix template's GothicVDFS workflow and includes:
+When **VDF** is enabled, the artifact contains an engine-specific VDF: `<PluginName>_G1.vdf` for G1, `<PluginName>_G2A.vdf` for G2A, and `<PluginName>.vdf` for M2. It replaces the loose DLL, `.d`, or `.ini` sidecar files. It is built with the Patrix template's GothicVDFS workflow and includes:
 - Plugin DLL in `System/Autorun`
 - `UnionAPI.dll` in `System/Autorun`
 - Plugin `.d` injection scripts in `System/Autorun`, if present
 - Plugin `.ini` configuration in `System`, if present
 - Additional files placed under `vdf/_Work` and `vdf/System`
 
-All-cpp source files remain separate in the artifact root and are never packed into the VDF.
+All-cpp source files remain separate in the artifact root and are never packed into the VDF. For `zWounded`, enable **VDF** so the animation resources are packaged together with the plugin.
 
-When VDF is disabled, the artifact contains the engine-named DLL and any `.d` / `.ini` sidecar files. The workflow is manual-only.
+When VDF is disabled, the artifact contains the engine-named DLL and any plugin `.d` / `.ini` sidecar files. The workflow is manual-only.
 
 ## Local build
 Requirements: Visual Studio 2022 with Desktop development with C++, CMake 3.26+, Ninja, and Git.
@@ -76,6 +77,15 @@ cmake --build --preset G2A-Release
 
 cmake . --preset G2A-Release -DPLUGIN=zUnBonusTrain
 cmake --build --preset G2A-Release
+
+cmake . --preset G1-Release -DPLUGIN=zWounded
+cmake --build --preset G1-Release
+
+cmake . --preset G2A-Release -DPLUGIN=zWounded
+cmake --build --preset G2A-Release
+
+cmake . --preset M2-Release -DPLUGIN=zWounded
+cmake --build --preset M2-Release
 ```
 
 Enable local VDF generation with `-DGENERATE_VDF=ON`. The resulting volume is placed in `out/build/<preset>/vdf/`.

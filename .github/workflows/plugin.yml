@@ -6,7 +6,7 @@ on:
         description: Plugin to build
         required: true
         type: choice
-        options: [zMiniPlugs, zDynaMap, zUnBonusTrain]
+        options: [zMiniPlugs, zDynaMap, zUnBonusTrain, zWounded]
       engine:
         description: Target engine
         required: true
@@ -39,7 +39,7 @@ jobs:
           $metadataPath = "src/Plugins/$env:PLUGIN/Plugin.cmake"
           if (-not (Test-Path $metadataPath)) { throw "Plugin metadata not found: $metadataPath" }
           $metadata = Get-Content $metadataPath -Raw
-          $match = [regex]::Match($metadata, '(?m)^\s*set\s*\(\s*PLUGIN_SUPPORTED_ENGINES\s+([^)]*)\)')
+          $match = [regex]::Match($metadata, '(?m)^\s*set\s*\(\s*PLUGIN_SUPPORTED_ENGINES\s+([^)]+)\)')
           if (-not $match.Success) { throw "Plugin $env:PLUGIN does not declare PLUGIN_SUPPORTED_ENGINES." }
           $supported = $match.Groups[1].Value.Trim() -split '\s+'
           $valid = switch ($env:ENGINE) {
