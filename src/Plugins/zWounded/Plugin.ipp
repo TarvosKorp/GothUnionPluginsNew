@@ -18,7 +18,7 @@ static void UpdateWoundedOverlays(oCGame* game) {
 
     g_lastWoundedScan = now;
 
-    if (!game || !player)
+    if (!game || game->IsInLoadSave() || !player || !player->GetModel())
         return;
 
     oCWorld* world = game->GetGameWorld();
@@ -35,7 +35,15 @@ static void UpdateWoundedOverlays(oCGame* game) {
 
     for (int i = 0; i < npcVobs.GetNumInList(); ++i) {
         oCNpc* npc = static_cast<oCNpc*>(vobs[i]);
-        if (!npc || !npc->human_ai)
+        if (!npc)
+            continue;
+
+        zCModel* model = npc->GetModel();
+        if (!model)
+            continue;
+
+        zCModelPrototype* proto = model->GetModelProto();
+        if (!proto || proto->GetModelProtoName() != "HUMANS")
             continue;
 
         present.insert(npc);
@@ -43,7 +51,6 @@ static void UpdateWoundedOverlays(oCGame* game) {
         auto state = g_woundedNpcs.find(npc);
         bool overlayApplied = state != g_woundedNpcs.end() && state->second == npc->instanz;
 
-        // A reused NPC address must not inherit the previous occupant's state.
         if (state != g_woundedNpcs.end() && !overlayApplied) {
             g_woundedNpcs.erase(state);
             state = g_woundedNpcs.end();
@@ -51,7 +58,7 @@ static void UpdateWoundedOverlays(oCGame* game) {
 
         const int hpMax = npc->GetAttribute(1);
         const int hp = npc->GetAttribute(0);
-        const bool wounded = enabled && hpMax > 0 && hp * 100 <= hpMax * 9;
+        const bool wounded = enabled && hp > 0 && hpMax > 0 && hp * 100 < hpMax * 10;
 
         if (wounded && !overlayApplied) {
             npc->ApplyOverlay(WOUNDED_MDS);
@@ -63,7 +70,6 @@ static void UpdateWoundedOverlays(oCGame* game) {
         }
     }
 
-    // Forget NPCs that have left the current world.
     for (auto it = g_woundedNpcs.begin(); it != g_woundedNpcs.end();) {
         if (present.find(it->first) == present.end())
             it = g_woundedNpcs.erase(it);
@@ -71,6 +77,7 @@ static void UpdateWoundedOverlays(oCGame* game) {
             ++it;
     }
 }
+
 
 using OGameRenderFn = void(__fastcall*)(oCGame*, void*);
 static void __fastcall Hook_oCGame_Render(oCGame* self, void* vtable);
