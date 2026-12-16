@@ -61,7 +61,7 @@ using ConsoleEvaluateFn = int(__fastcall*)(zCConsole*, void*, const zSTRING&);
 static int __fastcall Hook_zCConsole_Evaluate(zCConsole* self, void* edx, const zSTRING& input);
 
 static auto s_hookConsoleEvaluate =
-    Union::CreateHook(SIGNATURE_OF(&zCConsole::Evaluate), &Hook_zCConsole_Evaluate);
+    Union::CreateHook(SIGNATURE_OF(&zCConsole::Evaluate), &Hook_zCConsole_Evaluate, Union::HookType::Hook_Detours);
 
 static int __fastcall Hook_zCConsole_Evaluate(zCConsole* self, void* edx, const zSTRING& input) {
     if (g_consoleAdds) {
@@ -101,7 +101,7 @@ using NpcStatusFn = void(__fastcall*)(oCNpc*, void*);
 static void __fastcall Hook_oCNpc_OpenScreen_Status(oCNpc* self, void* edx);
 
 static auto s_hookNpcOpenStatus =
-    Union::CreateHook(SIGNATURE_OF(&oCNpc::OpenScreen_Status), &Hook_oCNpc_OpenScreen_Status);
+    Union::CreateHook(SIGNATURE_OF(&oCNpc::OpenScreen_Status), &Hook_oCNpc_OpenScreen_Status, Union::HookType::Hook_Detours);
 
 static void __fastcall Hook_oCNpc_OpenScreen_Status(oCNpc* self, void* edx) {
     if (g_consoleAdds && g_marvinKeysOn &&
