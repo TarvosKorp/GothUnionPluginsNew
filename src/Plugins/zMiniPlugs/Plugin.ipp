@@ -2,6 +2,7 @@
 // Each selected engine gets its own generated translation unit and HookSpace.
 
 #include <Windows.h>
+#include <Union/String.h>
 #include <cctype>
 #include <cstring>
 
