@@ -33,7 +33,7 @@ static void UpdateWoundedOverlays(oCGame* game) {
     std::unordered_set<oCNpc*> present;
     zCVob** vobs = npcVobs.GetArray();
 
-    for (int i = 0; i < npcVobs.GetNumInArray(); ++i) {
+    for (int i = 0; i < npcVobs.GetNumInList(); ++i) {
         oCNpc* npc = static_cast<oCNpc*>(vobs[i]);
         if (!npc || !npc->human_ai)
             continue;
