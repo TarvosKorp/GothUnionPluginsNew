@@ -93,4 +93,4 @@ Enable local VDF generation with `-DGENERATE_VDF=ON`. The resulting volume is pl
 ## Source and VDF layout
 Each plugin lives under `src/Plugins/`. CMake generates the translation unit used for compilation; the optional All-cpp exporter creates a flattened source copy for inspection.
 
-Place additional game assets under `vdf/_Work/` or `vdf/System/`. The template's `build.vm` recursively includes both trees in the resulting volume.
+Keep game assets inside the owning plugin: `src/Plugins/<PluginName>/Resources/_Work/` or `Resources/System/`. With VDF enabled, CMake stages only the selected plugin's resource files beside `build.vm` before packaging. Without VDF, those same resource paths are copied into the ZIP artifact root. A plugin with no resource files needs no `Resources` directory.

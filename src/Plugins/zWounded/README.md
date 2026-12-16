@@ -6,4 +6,4 @@ The plugin supports Gothic I Classic (G1), Gothic II: Night of the Raven (G2A), 
 
 ## Resources
 
-The source MDS and its compiled animation files are staged under `vdf/_Work/DATA/ANIMS`. They are included recursively in the optional VDF package. Build with **VDF = true** to test the plugin and its animation resources together.
+The source MDS and its compiled animation files are stored in this plugin's `Resources/_Work/DATA/ANIMS` directory. With **VDF = true**, they are included in the plugin's VDF. With **VDF = false**, the `_Work` directory is copied intact into the root of the ZIP artifact alongside the DLL and sidecar files.

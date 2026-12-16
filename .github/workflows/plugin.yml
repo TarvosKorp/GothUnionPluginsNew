@@ -107,7 +107,7 @@ jobs:
             if (-not (Test-Path $dll)) { throw "Plugin DLL not found: $dll" }
             Copy-Item $dll (Join-Path $artifactDir $dllName)
             $pluginDir = "src/Plugins/$env:PLUGIN"
-            Get-ChildItem -Path $pluginDir -Recurse -File |
+            Get-ChildItem -Path $pluginDir -File |
               Where-Object { $_.Extension -in @(".d", ".ini") } |
               ForEach-Object {
                 $destinationName = switch ($_.Name) {
@@ -118,12 +118,22 @@ jobs:
                 }
                 Copy-Item $_.FullName (Join-Path $artifactDir $destinationName)
               }
+            $resourcesDir = Join-Path $pluginDir "Resources"
+            if (Test-Path $resourcesDir -PathType Container) {
+              Get-ChildItem -Path $resourcesDir -Recurse -File | ForEach-Object {
+                $relativePath = $_.FullName.Substring($resourcesDir.Length).TrimStart([char[]]@('\\', '/'))
+                $destination = Join-Path $artifactDir $relativePath
+                $destinationDirectory = Split-Path -Parent $destination
+                New-Item -ItemType Directory -Force -Path $destinationDirectory | Out-Null
+                Copy-Item $_.FullName $destination -Force
+              }
+            }
           }
           if ($env:ALL_CPP -eq "true") {
             ./cmake/Export-PluginSources.ps1 -Plugin "$env:PLUGIN" -Engine "$env:ENGINE" -OutputDirectory $artifactDir
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          Get-ChildItem $artifactDir -File | Select-Object Name, Length
+          Get-ChildItem $artifactDir -Recurse -File | Select-Object FullName, Length
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
