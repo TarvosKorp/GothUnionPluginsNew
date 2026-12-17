@@ -2,7 +2,7 @@
 void __fastcall Hook_Rnd_DrawPolySimple(zCRnd_D3D* self, void* edx, zCTexture* tex, zTRndSimpleVertex* verts, int count);
 using RndDrawPolySimpleFn = void(__fastcall*)(zCRnd_D3D*, void*, zCTexture*, zTRndSimpleVertex*, int);
 static auto s_hookRndDrawPolySimple = Union::CreateHook(SIGNATURE_OF(&zCRnd_D3D::DrawPolySimple), &Hook_Rnd_DrawPolySimple, Union::HookType::Hook_Detours);
-void __fastcall Hook_Rnd_DrawPolySimple(void* self, void* edx, zCTexture* tex, zTRndSimpleVertex* verts, int count) {
+void __fastcall Hook_Rnd_DrawPolySimple(zCRnd_D3D* self, void* edx, zCTexture* tex, zTRndSimpleVertex* verts, int count) {
     // Карта (SELECT): зеркалим ТОЛЬКО квады карты — картинку и всё, что нарисовано после неё в её рамке (маячок).
     if (g_frameMapOpen && verts && count > 0 && count <= 64) {
         float mn = 1e30f, mx = -1e30f, my0 = 1e30f, my1 = -1e30f;
