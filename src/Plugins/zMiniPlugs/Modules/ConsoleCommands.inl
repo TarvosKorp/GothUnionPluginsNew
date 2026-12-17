@@ -135,13 +135,71 @@ static bool DeleteFocus() {
     return true;
 }
 
+static bool ApplyOverlayToFocus(const char* rawArgs, zSTRING& outMessage) {
+    if (!player) {
+        outMessage = "cheat overlaymds: no player";
+        return false;
+    }
+
+    oCNpc* target = player->GetFocusNpc();
+    if (!target) {
+        outMessage = "cheat overlaymds: no target";
+        return false;
+    }
+
+    zCModel* model = target->GetModel();
+    if (!model) {
+        outMessage = "cheat overlaymds: target has no model";
+        return false;
+    }
+
+    // Извлекаем имя оверлея (поддерживаются варианты в кавычках и без них)
+    char mdsBuffer[128];
+    int outLen = 0;
+    const char* p = rawArgs;
+
+    while (*p == ' ' || *p == '\t')
+        ++p;
+
+    bool quoted = (*p == '"');
+    if (quoted)
+        ++p;
+
+    while (*p && outLen < (int)sizeof(mdsBuffer) - 5) {
+        if (quoted) {
+            if (*p == '"')
+                break;
+        } else {
+            if (*p == ' ' || *p == '\t')
+                break;
+        }
+        mdsBuffer[outLen++] = *p++;
+    }
+    mdsBuffer[outLen] = 0;
+
+    if (outLen == 0) {
+        outMessage = "cheat overlaymds: specify .mds name";
+        return false;
+    }
+
+    zSTRING mdsName(mdsBuffer);
+    mdsName.Upper();
+    if (!mdsName.EndWith(".MDS"))
+        mdsName += ".MDS";
+
+    // Накладываем оверлей напрямую на zCModel цели без проверки совпадения гильдии/прототипа
+    int applied = model->ApplyModelProtoOverlay(mdsName);
+    outMessage = zSTRING("cheat overlaymds: ") + mdsName + (applied ? " -> OK" : " -> FAILED");
+    return applied != 0;
+}
+
 static void NormalizeCommand(const char* source, char* destination, int destinationSize) {
     int n = 0;
     bool pendingSpace = false;
 
     for (const char* p = source; *p && n < destinationSize - 2; ++p) {
         char c = (char)std::tolower((unsigned char)*p);
-        if (c == ' ' || c == '	') {
+        if (c == ' ' || c == '\t') {
             pendingSpace = (n > 0);
             continue;
         }
@@ -194,6 +252,16 @@ static bool RunMiniCommand(const char* commandBuffer) {
         return true;
     }
 
+    if (std::strcmp(commandBuffer, "cheat overlaymds") == 0 ||
+        std::strncmp(commandBuffer, "cheat overlaymds ", 17) == 0) {
+        const char* args = (std::strlen(commandBuffer) > 16) ? (commandBuffer + 17) : "";
+        zSTRING msg;
+        ApplyOverlayToFocus(args, msg);
+        MiniPrint(msg.ToChar());
+        MiniLog(msg.ToChar());
+        return true;
+    }
+
     return false;
 }
 
@@ -233,6 +301,7 @@ static void EnsureConsoleHints() {
     zcon->Register("cheat resurrect", "raise the dead NPC in focus (or the dead hero)");
     zcon->Register("cheat delete", "safely remove the focused item or NPC from the world");
     zcon->Register("cheat marvin", "toggle marvin hotkeys without marvin mode");
+    zcon->Register("cheat overlaymds", "apply an overlay .mds directly to the focused NPC model");
 }
 
 #ifdef ENGINE_G1_ACTIVE
@@ -243,6 +312,7 @@ using NpcStatusFn = void(__fastcall*)(oCNpc*, void*);
 static void __fastcall Hook_oCNpc_OpenScreen_Status(oCNpc* self, void* edx);
 
 static auto s_hookNpcOpenStatus =
+
     Union::CreateHook(SIGNATURE_OF(&oCNpc::OpenScreen_Status), &Hook_oCNpc_OpenScreen_Status, Union::HookType::Hook_Detours);
 
 static void __fastcall Hook_oCNpc_OpenScreen_Status(oCNpc* self, void* edx) {
