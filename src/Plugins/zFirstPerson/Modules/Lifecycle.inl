@@ -44,9 +44,7 @@ void Game_Exit() {
 }
 void Game_PreLoop() {}
 void Game_Loop() {
-    InstallInputHooks();
-    InstallDoAIHook();
-    InstallRenderHook();
+    // Hooks are registered through Union::CreateHook at module initialization.
 
     g_monitorElapsedSeconds += FrameDeltaTime();
     UpdateMonitorToggle();
