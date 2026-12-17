@@ -6,7 +6,7 @@ on:
         description: Plugin to build
         required: true
         type: choice
-        options: [zMiniPlugs, zDynaMap, zUnBonusTrain, zWounded]
+        options: [zMiniPlugs, zDynaMap, zUnBonusTrain, zWounded, zMirrorWorld]
       engine:
         description: Target engine
         required: true

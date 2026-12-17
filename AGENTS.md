@@ -3,7 +3,7 @@
 ## Project boundaries
 - This repository is the new Union Framework/CMake migration workspace.
 - The legacy repository `TarvosKorp/GothUnionPlugins` must remain untouched.
-- Migrated plugins: `zMiniPlugs`, `zDynaMap`, and `zUnBonusTrain`. Add further plugins only when explicitly requested.
+- Migrated plugins: `zMiniPlugs`, `zDynaMap`, `zUnBonusTrain`, `zWounded`, and `zMirrorWorld`. Add further plugins only when explicitly requested.
 - Preserve the target matrix: G1, G2A, and M2 (one DLL built for G1 + G2A). Do not add G1A or G2 Classic.
 
 ## API and dependencies
@@ -35,6 +35,17 @@
 - Without VDF, the artifact contains the plugin DLL, any root-level plugin `.d` / `.ini` sidecar files, the selected plugin's resource contents copied to the artifact root with paths preserved, and optional exported C++ source files.
 - Keep Union API dynamically linked. The installed runtime supplies `UnionAPI.dll`; VDF packaging includes it in `System/Autorun`.
 
+
+## zWounded migration
+- Keep all animation assets exclusively under `src/Plugins/zWounded/Resources/`.
+- This plugin supports G1, G2A, and M2; preserve its independent resource staging and loose-artifact layout.
+
+## zMirrorWorld migration
+- Use the legacy `zMirrorWorld` branch in `TarvosKorp/GothUnionPlugins` as the G2A behavioral reference.
+- This migration is G2A-only. Do not enable G1 or M2 until a separate G1 port is explicitly requested and tested.
+- Preserve the V1.7.6 renderer behavior, including the native D3D7 and GD3D11 paths, map rendering, labels, debug overlays, waypoint grid, and input mirroring.
+- Resolve Gothic engine hooks through `Union::CreateHook` and `SIGNATURE_OF` against the pinned API classes wherever available. Do not retain hardcoded G2A function addresses or caller-address filters.
+- Direct Direct3D interface/vtable hooks remain limited to the D3D11 backend, where no Gothic engine method signature exists.
 
 ## zUnBonusTrain migration
 - Use the legacy `zUnBonusTrain` branch in `TarvosKorp/GothUnionPlugins` as the behavioral reference.
