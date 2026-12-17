@@ -173,7 +173,7 @@ static bool ApplyOverlayToFocus(const char* rawArgs, zSTRING& outMessage) {
             if (*p == ' ' || *p == '\t')
                 break;
         }
-        mdsBuffer[outLen++] = *p++;
+        mdsBuffer[outLen++] = (char)std::toupper((unsigned char)*p++);
     }
     mdsBuffer[outLen] = 0;
 
@@ -182,10 +182,10 @@ static bool ApplyOverlayToFocus(const char* rawArgs, zSTRING& outMessage) {
         return false;
     }
 
+    if (outLen < 4 || std::strcmp(mdsBuffer + outLen - 4, ".MDS") != 0)
+        std::strcpy(mdsBuffer + outLen, ".MDS");
+
     zSTRING mdsName(mdsBuffer);
-    mdsName.Upper();
-    if (!mdsName.EndWith(".MDS"))
-        mdsName += ".MDS";
 
     // Накладываем оверлей напрямую на zCModel цели без проверки совпадения гильдии/прототипа
     int applied = model->ApplyModelProtoOverlay(mdsName);
