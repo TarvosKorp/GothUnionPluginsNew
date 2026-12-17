@@ -187,8 +187,22 @@ static bool ApplyOverlayToFocus(const char* rawArgs, zSTRING& outMessage) {
 
     zSTRING mdsName(mdsBuffer);
 
-    // Накладываем оверлей напрямую на zCModel цели без проверки совпадения гильдии/прототипа
+    // 1. Сначала пробуем штатное наложение по имени
     int applied = model->ApplyModelProtoOverlay(mdsName);
+
+    // 2. Если движок или zModelProtoExtender отклонил оверлей из-за несовпадения скелета (например, Humans на орке),
+    // загружаем прототип принудительно без привязки к базовому скелету и вшиваем через указатель zCModelPrototype*.
+    if (!applied) {
+        zCModelPrototype* forcedProto = zCModelPrototype::Load(mdsName, nullptr);
+        if (forcedProto) {
+            applied = model->ApplyModelProtoOverlay(forcedProto);
+            if (!applied && model->modelProtoList.GetNum() > 0) {
+                model->modelProtoList.InsertEnd(forcedProto);
+                applied = 1;
+            }
+        }
+    }
+
     outMessage = zSTRING("cheat overlaymds: ") + mdsName + (applied ? " -> OK" : " -> FAILED");
     return applied != 0;
 }
