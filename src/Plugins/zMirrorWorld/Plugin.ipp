@@ -2,8 +2,6 @@
 // G2A-only port to the Union Framework.
 
 #include <Windows.h>
-#include <d3d.h>
-#include <ddraw.h>
 #include <d3d11.h>
 #include <dxgi.h>
 #include <emmintrin.h>

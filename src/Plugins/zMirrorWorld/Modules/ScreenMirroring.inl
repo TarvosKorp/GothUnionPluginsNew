@@ -331,6 +331,7 @@ void __fastcall Hook_LineCache_Flush(zCLineCache* self, void* edx, zCViewBase* v
 inline unsigned short SwapLR(unsigned short key) {
     if (!MirrorOn() || !ogame || ogame->IsOnPause()) return key;
     if (zCView::modal) return key;
+    // Lockable mobs use directional input for lockpicking; keep that input native.
     if (IsFocusLockableNow()) return key;
     switch (key) {
     case GAME_LEFT:        return GAME_RIGHT;
